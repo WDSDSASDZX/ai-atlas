@@ -5,7 +5,7 @@ export type DirectoryData = DirectoryEntry["data"];
 type Topic = DirectoryData["topics"][number];
 
 export const categories = {
-  model: "模型", tool: "工具", project: "开源项目",
+  knowledge: "知识", model: "模型", tool: "工具", project: "开源项目",
   news: "技术动态", thought: "想法 / 灵感", note: "实践笔记",
 } satisfies Record<DirectoryData["category"], string>;
 

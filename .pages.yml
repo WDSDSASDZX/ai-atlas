@@ -30,6 +30,8 @@ content:
         required: true
         options:
           values:
+            - name: knowledge
+              label: 知识
             - name: model
               label: 模型
             - name: tool
@@ -283,6 +285,20 @@ content:
         default: true
       - name: body
         label: 自由长文（支持图片、表格、代码）
+        type: rich-text
+  - name: learn
+    label: 学习地图
+    type: file
+    path: src/data/pages/learn.md
+    fields:
+      - name: title
+        label: 标题
+        type: string
+      - name: description
+        label: 简介
+        type: text
+      - name: body
+        label: 内容
         type: rich-text
   - name: guide
     label: 使用指南

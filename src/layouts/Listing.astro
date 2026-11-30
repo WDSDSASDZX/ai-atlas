@@ -25,11 +25,14 @@ const typeLabel = entry.collection === "directory" ? (isEdition(entry) ? "月度
 const topics = data ? topicsFor(data) : [];
 const timelineUrl = withBase("timeline/");
 const libraryUrl = withBase("library/");
+const backLink = currentRelease ? { path: "updates/", label: "返回版本动态" }
+  : data?.category === "knowledge" ? { path: "learn/", label: "返回学习地图" }
+  : { path: "", label: "返回首页" };
 ---
 <BaseLayout title={title} description={description}>
   <AppShell>
     <main id="main-content" class="detail-page">
-      <a class="back-link" data-entry-back data-library={libraryUrl} data-timeline={timelineUrl} href={withBase(currentRelease ? "updates/" : "")}>{currentRelease ? "返回版本动态" : "返回首页"}</a>
+      <a class="back-link" data-entry-back data-library={libraryUrl} data-timeline={timelineUrl} href={withBase(backLink.path)}>{backLink.label}</a>
       <header class="detail-header">
         {typeLabel && <p class="detail-label">{typeLabel}{data?.featured ? " · 推荐" : ""}</p>}
         <h1>{title}</h1>

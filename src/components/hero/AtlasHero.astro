@@ -41,6 +41,7 @@ const catalog = (Object.keys(topicLabels) as (keyof typeof topicLabels)[]).filte
     <div class="brief-actions">
       <a class="brief-primary" href={withBase("timeline/")}>查看事件时间线</a>
       <a class="brief-secondary" href={withBase("library/")}>浏览资料库</a>
+      <a class="brief-secondary" href={withBase("learn/")}>打开学习地图</a>
     </div>
     {events[0]?.data.eventDate && <p class="brief-updated">最新事件 <time datetime={events[0].data.eventDate}>{events[0].data.eventDate}</time></p>}
   </div>

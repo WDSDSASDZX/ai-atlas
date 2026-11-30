@@ -2,7 +2,9 @@
 
 基于 [Minted Directory Astro](https://github.com/masterkram/minted-directory-astro) 改造，使用 Astro、Tailwind CSS 和 [Pages CMS](https://pagescms.org/)。
 
-分类收录 AI 模型、开发工具、GitHub 项目和技术动态。支持全文关键词搜索（名称、简介、标签、评价、正文）、技术主题筛选、排序、推荐、草稿和详情笔记。搜索在浏览器内完成，无需数据库或 API Key。
+分类收录 AI 知识、模型、开发工具、GitHub 项目和技术动态。支持全文关键词搜索（名称、简介、标签、评价、正文）、技术主题筛选、排序、推荐、草稿和详情笔记。搜索在浏览器内完成，无需数据库或 API Key。
+
+`/learn/` 按主题组织入门笔记。知识笔记也可以在资料库里搜索和筛选。
 
 编写技术条目时，给出官方发布、文档或论文，说明具体改动、机制、适用范围、运行条件与验证方法。发布日期记录实际事件，版本归档优先采用官方日期并按北京时间展示。
 
@@ -33,7 +35,7 @@ CMS 直接写入仓库，网站内容不会只保存在浏览器本地。Pages C
 | 字段 | 用途 |
 | --- | --- |
 | title / description | 名称与一句话简介，必填 |
-| category | model / tool / project / news / thought / note，必填 |
+| category | knowledge / model / tool / project / news / thought / note，必填 |
 | recordedAt | 收录日期 YYYY-MM-DD，必填 |
 | eventDate | 真实事件或发布日期，可选 |
 | link / source | 官网、仓库或原文链接与来源名称 |

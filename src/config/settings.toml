@@ -66,6 +66,9 @@ href = "/updates/"
 name = "资料库"
 href = "/library/"
 [[header.navbar.links]]
+name = "学习地图"
+href = "/learn/"
+[[header.navbar.links]]
 name = "使用指南"
 href = "/guide/"
 

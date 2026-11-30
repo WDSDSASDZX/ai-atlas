@@ -13,7 +13,7 @@ export const directorySchema = (imageSchema: z.ZodTypeAny) =>
   z.object({
     title: z.string().min(1),
     description: z.string().min(1),
-    category: z.enum(["model", "tool", "project", "news", "thought", "note"]),
+    category: z.enum(["knowledge", "model", "tool", "project", "news", "thought", "note"]),
     tags: z.array(z.string()).default([]),
     icon: z.string().optional(),
     image: z.preprocess(value => value === "" || value === null ? undefined : value, imageSchema.optional()),
