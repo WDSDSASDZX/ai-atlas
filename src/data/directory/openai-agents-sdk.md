@@ -9,6 +9,7 @@ source: "OpenAI 官方仓库"
 topics: ["coding", "governance"]
 tags: ["agent", "workflow", "python", "open-source"]
 openness: "source"
+related: [src/data/directory/langgraph.md]
 draft: false
 ---
 
@@ -24,3 +25,7 @@ Agents SDK 提供 Python 工作流的执行入口，支持工具调用、Agent �
 
 - [Python SDK 仓库](https://github.com/openai/openai-agents-python)
 - [版本归档](https://github.com/openai/openai-agents-python/releases)
+
+## 动手验证
+
+记录一次客服请求从分流到执行的完整调用轨迹。

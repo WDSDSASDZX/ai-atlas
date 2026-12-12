@@ -1,11 +1,54 @@
 ---
-import Landing from "@layouts/Landing.astro";
-import Grid from "@components/directory/Grid.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import AppShell from "@components/app/AppShell.astro";
+import { Icon } from "astro-icon/components";
+import { categories, kind, featuredFirst } from "@lib/catalog";
+import { getListings } from "@lib/getListings";
+import models from "../data/generated/models.json";
+import { topicLabels, topicsFor } from "@lib/editorial";
+import { entrySearch } from "@lib/entrySearch";
+import config from "@util/themeConfig";
+const rows = (await getListings()).sort(featuredFirst);
+const label = (tag:string)=>config.directoryData.tags.find(v=>v.key===tag)?.name || tag;
+const tags = [...new Set(rows.flatMap(entry=>entry.data.tags))].sort((a,b)=>label(a).localeCompare(label(b),"zh"));
+const months=[...new Set(rows.flatMap(item=>item.data.eventDate ? [item.data.eventDate.slice(0,7)] : []))].sort().reverse();
+const dev = import.meta.env.DEV ? rows.map(item=>({
+  entry:item.id,title:item.data.title,description:item.data.description,
+  text:entrySearch(item)["data-search"],topic:topicsFor(item.data),event:item.data.eventDate ?? "",
+  category:kind(item),tag:item.data.tags,date:item.data.recordedAt,featured:item.data.featured?"1":"0"
+})) : null;
 ---
-<Landing title="资料库" description="查找 AI 模型、开源项目、技术动态和工程实践笔记。">
-  <header class="browse-header">
-    <h1>资料库</h1>
-    <p>按技术主题、项目或关键词找版本、工具和实践笔记。</p>
-  </header>
-  <Grid mode="library" />
-</Landing>
+<BaseLayout title="信息库"><AppShell>
+  <main class="atlas-main channel" id="main-content">
+    <div id="browse" class="release-heading"><h1>信息库</h1><span>{rows.length} 条公开记录</span></div>
+    <form id="filters" class="atlas-toolbar">
+      <label class="atlas-search"><Icon name="tabler:search"/><input id="search" name="q" type="search" aria-label="全文搜索" placeholder="搜索标题、正文、标签或版本…" /><kbd>Ctrl K</kbd></label>
+      <div class="filter-bottom">
+        <div class="filter-options">
+          <label>分类<select name="category"><option value="">全部分类</option>
+            {Object.entries(categories).map(([key,name])=><option value={key}>{name} ({rows.filter(i=>kind(i)===key).length})</option>)}
+          </select></label>
+          <label>主题<select name="topic"><option value="">全部主题</option>{Object.entries(topicLabels).map(([value,label])=><option value={value}>{label}</option>)}</select></label>
+          <label>月份<select name="month"><option value="">全部月份</option>{months.map(month=><option>{month}</option>)}</select></label>
+          <label>标签<select name="tag"><option value="">全部标签</option>{tags.map(tag=><option value={tag}>{label(tag)}</option>)}</select></label>
+          <label>排序<select name="sort"><option value="">默认排序</option><option value="featured">推荐优先</option><option value="newest">最近收录</option><option value="oldest">最早收录</option><option value="event-newest">事件从新到旧</option><option value="event-oldest">事件从旧到新</option><option value="title">名称排序</option></select></label>
+          <label><input type="checkbox" name="featured" value="1"/>只看推荐</label>
+          <button type="reset">清除筛选</button>
+        </div>
+        <output id="result-count" aria-live="polite">检索中…</output>
+      </div>
+    </form>
+    <a id="model-match" class="relation" hidden data-models={JSON.stringify(models.items.map(m=>[m.provider,m.name,m.id].join(" ").toLowerCase()))}></a>
+    <section id="results" aria-label="搜索结果"></section>
+    <nav id="pager" class="pager" hidden aria-label="结果分页">
+      <button class="secondary-button" id="prev">上一页</button>
+      <span></span><button class="secondary-button" id="next">下一页</button>
+    </nav>
+    <noscript>请启用 JavaScript 使用全文搜索，也可以从顶部导航直接浏览各频道。</noscript>
+    {dev && <script is:inline type="application/json" id="dev-data" set:html={JSON.stringify(dev).replaceAll("<","\\u003c")}/>}
+  </main>
+</AppShell></BaseLayout>
+<script>
+  import { initDirectory } from "@lib/directory";
+  initDirectory();
+</script>

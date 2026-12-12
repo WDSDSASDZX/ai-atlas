@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths, Page } from "astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import AppShell from "@components/app/AppShell.astro";
+import Card from "@components/directory/cards/index.astro";
+import { kind, library, featuredFirst, type Entry } from "@lib/catalog";
+import { getListings } from "@lib/getListings";
+import { withBase } from "@util/paths";
+export const getStaticPaths = (async ({paginate})=>{
+  const projects=(await getListings()).filter(i=>kind(i)==="project").sort(featuredFirst);
+  return paginate(projects,{pageSize:12});
+}) satisfies GetStaticPaths;
+interface Props {page:Page<Entry>}
+const {page} = Astro.props;
+---
+<BaseLayout title={"开源项目 · 第 "+page.currentPage+" 页"}><AppShell>
+  <main id="main-content" class="atlas-main channel">
+    <div class="release-heading">
+      <h1>开源项目</h1>
+      <a href={library({category:"project"})}>搜索 {page.total} 个项目 →</a>
+    </div>
+    <div class="hot">
+      <span>按方向浏览</span>
+      {Object.entries({rag:"RAG",agent:"Agent",inference:"推理","fine-tuning":"微调",training:"训练",coding:"编程",MLOps:"MLOps"}).map(([tag,label])=><a href={library({category:"project",tag})}>{label}</a>)}
+      <a href={withBase("tools/")}>工具库 →</a>
+      <a class="secondary-button" href={withBase("compare/")}>项目对比 →</a>
+    </div>
+    <div class="atlas-grid">{page.data.map(item=><Card item={item}/>)}</div>
+    <nav class="pager" aria-label="项目分页">
+      {page.url.prev && <a class="secondary-button" href={withBase(page.url.prev)}>上一页</a>}
+      <span>{page.currentPage} / {page.lastPage}</span>
+      {page.url.next && <a class="secondary-button" href={withBase(page.url.next)}>下一页</a>}
+    </nav>
+  </main>
+</AppShell></BaseLayout>

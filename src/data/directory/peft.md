@@ -9,6 +9,7 @@ verifiedAt: "2026-11-24"
 topics: ["training", "models"]
 tags: ["training", "fine-tuning", "LoRA", "open-source"]
 openness: "source"
+related: [src/data/directory/knowledge-llm-training.md]
 draft: false
 ---
 
@@ -28,3 +29,7 @@ draft: false
 
 - [项目文档](https://huggingface.co/docs/peft/)
 - [GitHub 发布记录](https://github.com/huggingface/peft/releases)
+
+## 动手验证
+
+固定训练集，改变 LoRA 的秩，统计可训练参数和验证误差。

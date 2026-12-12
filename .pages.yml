@@ -40,6 +40,12 @@ content:
               label: 开源项目
             - name: news
               label: 技术动态
+            - name: release
+              label: 版本动态
+            - name: paper
+              label: 论文
+            - name: lab
+              label: 实验
             - name: thought
               label: 想法 / 灵感
             - name: note
@@ -127,7 +133,7 @@ content:
         type: text
         description: 一两句即可。入选「本期重点」时会优先显示这一栏。
       - name: related
-        label: 相关条目
+        label: 相关条目（论文和实验必填）
         type: reference
         options:
           collection: directory

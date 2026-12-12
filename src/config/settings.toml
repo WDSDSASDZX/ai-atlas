@@ -7,7 +7,7 @@ iconLogo = "tabler:stack-2"
 
 [general.seo]
 name = "AI Atlas · AI 信息库"
-description = "追踪 AI 模型、GitHub 项目与开发工具。收录技术机制、版本变化、部署要求、实测思路和官方来源。"
+description = "按主题学习机器学习、模型训练、视觉、语音和机器人，查阅 AI 模型、工具、开源项目与版本动态。"
 url = "https://wdsdsasdzx.github.io/ai-atlas"
 
 [directoryData.source]
@@ -18,12 +18,45 @@ linksOutbound = false
 title = "{0}"
 
 [directoryData.search]
-placeholder = "搜索名称、简介、标签或笔记…"
+placeholder = "搜索知识、项目或版本…"
 
 [[directoryData.tags]]
 key = "release"
 name = "版本动态"
 color = "indigo"
+[[directoryData.tags]]
+key = "inference"
+name = "推理"
+color = "blue"
+[[directoryData.tags]]
+key = "serving"
+name = "推理服务"
+color = "blue"
+[[directoryData.tags]]
+key = "workflow"
+name = "工作流"
+color = "indigo"
+[[directoryData.tags]]
+key = "rag"
+name = "RAG"
+color = "green"
+[[directoryData.tags]]
+key = "vector-search"
+name = "向量检索"
+color = "green"
+[[directoryData.tags]]
+key = "gateway"
+name = "模型网关"
+color = "blue"
+[[directoryData.tags]]
+key = "multimodal"
+name = "多模态"
+color = "indigo"
+[[directoryData.tags]]
+key = "mcp"
+name = "MCP"
+color = "blue"
+
 [[directoryData.tags]]
 key = "agent"
 name = "Agent"
@@ -45,6 +78,15 @@ key = "research"
 name = "研究"
 color = "indigo"
 
+[[directoryData.tags]]
+key = "training"
+name = "模型训练"
+color = "blue"
+[[directoryData.tags]]
+key = "fine-tuning"
+name = "模型微调"
+color = "green"
+
 [header.banner]
 show = false
 text = ""
@@ -57,20 +99,23 @@ colorModeSelector = true
 name = "首页"
 href = "/"
 [[header.navbar.links]]
-name = "技术动态"
-href = "/timeline/"
-[[header.navbar.links]]
-name = "版本动态"
-href = "/updates/"
-[[header.navbar.links]]
-name = "资料库"
-href = "/library/"
-[[header.navbar.links]]
-name = "学习地图"
+name = "知识地图"
 href = "/learn/"
 [[header.navbar.links]]
-name = "使用指南"
-href = "/guide/"
+name = "开源项目"
+href = "/projects/"
+[[header.navbar.links]]
+name = "模型库"
+href = "/models/"
+[[header.navbar.links]]
+name = "论文"
+href = "/papers/"
+[[header.navbar.links]]
+name = "实验室"
+href = "/labs/"
+[[header.navbar.links]]
+name = "动态"
+href = "/timeline/"
 
 [header.actionButton]
 text = "添加信息"

@@ -1,10 +1,18 @@
 ---
-import ReleaseList from "@components/directory/ReleaseList.astro";
-import Landing from "@layouts/Landing.astro";
+import { latestFor } from "@lib/catalog";
 import { getListings } from "@lib/getListings";
+import ReleaseList from "@components/directory/ReleaseList.astro";
+import AppShell from "@components/app/AppShell.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
 import { getReleaseUpdates, type ReleaseUpdate } from "@lib/getReleaseUpdates";
+import { withBase } from "@util/paths";
 
-const updates = getReleaseUpdates(await getListings());
+const listings = await getListings();
+const updates = await getReleaseUpdates(listings);
+const automated = listings.flatMap(project=>{
+  const release = latestFor(project);
+  return release ? [{release,project}] : [];
+}).sort((a,b)=>b.release.date.localeCompare(a.release.date));
 const months = new Map<string, ReleaseUpdate[]>();
 for (const update of updates) {
   const month = update.eventDate.slice(0, 7);
@@ -15,23 +23,35 @@ for (const update of updates) {
 const title = "版本动态";
 const description = "按发布日期查阅 GitHub 项目、AI 模型和 API 的变化。每条记录都列出具体改动、影响、验证思路和官方来源。";
 ---
-<Landing title={title} description={description}>
-  <header class="browse-header">
-    <h1>{title}</h1>
-    <p>{description}</p>
-  </header>
-  {updates.length === 0 && <p>暂无版本动态。</p>}
-  {[...months].map(([month, entries]) => (
-    <section class="home-latest" aria-labelledby={`month-${month}`}>
-      <header class="home-section-heading">
-        <h2 id={`month-${month}`}>{month.slice(0, 4)} 年 {Number(month.slice(5))} 月</h2>
-        <span>{entries.length} 条动态</span>
+<BaseLayout title={title} description={description}>
+  <AppShell>
+    <main class="atlas-main archive" id="main-content">
+      <a class="back-link" href={withBase()}>返回信息库</a>
+      <header class="detail-header">
+        <h1>{title}</h1>
+        <p class="detail-description">{description}</p>
+        <a class="back-link" href={withBase("timeline/")}>技术时间线 →</a>　<a class="back-link" href={withBase("news/")}>查看研究资讯与官方博客 →</a>
       </header>
-      <ReleaseList updates={entries} />
-    </section>
-  ))}
-</Landing>
+      {automated.length>0 && <details class="release-section">
+        <summary>GitHub 正式版速查 · {automated.length} 个仓库</summary>
+        <p class="caption">每个仓库保留最近一次查询到的正式版。以下是自动快照，编辑解读见下方归档。</p>
+        {automated.map(({release,project})=><a class="relation" href={release.link}><small>{release.date}</small><strong>{project.data.title} · {release.tag}</strong><span>↗</span></a>)}
+      </details>}
+      {updates.length === 0 && <p>暂无版本动态。</p>}
+      {[...months].map(([month, entries]) => (
+        <section class="release-section" aria-labelledby={`month-${month}`}>
+          <header class="release-heading">
+            <h2 id={`month-${month}`}>{month.slice(0, 4)} 年 {Number(month.slice(5))} 月</h2>
+            <span>{entries.length} 条动态</span>
+          </header>
+          <ReleaseList updates={entries} />
+        </section>
+      ))}
+    </main>
+  </AppShell>
+</BaseLayout>
 
 <style>
-  .home-section-heading > span { color: var(--atlas-muted); font-size: 14px; }
+  .archive { padding-top: 38px; }
+  .release-heading > span { color: var(--atlas-muted); font-size: 14px; }
 </style>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import AppShell from "@components/app/AppShell.astro";
+import Card from "@components/directory/cards/index.astro";
+import ModelTable from "@components/ModelTable.astro";
+import { channels, categories, kind, library, featuredFirst, type Kind } from "@lib/catalog";
+import { getListings } from "@lib/getListings";
+import { withBase } from "@util/paths";
+export async function getStaticPaths() {
+  const items=await getListings();
+  return (["model","tool","news","lab","paper","thought","note"] as Kind[]).map(key=>({
+    params:{channel:channels[key]},props:{key,rows:items.filter(i=>kind(i)===key).sort(featuredFirst)}
+  }));
+}
+const { key, rows }=Astro.props;
+const name = categories[key];
+---
+<BaseLayout title={name}><AppShell>
+  <main id="main-content" class="atlas-main channel">
+    <div class="release-heading"><h1>{name}{key==="model"?"库":""}</h1><a href={library({category:key})}>搜索{rows.length} 条档案 →</a></div>
+    {key==="model" && <ModelTable/>}
+    {(key==="paper" || key==="lab") && <a class="topic-link" href={withBase("topics/rag/")}>按学习顺序浏览 RAG 专题 →</a>}
+    {key==="model" && <div class="release-heading"><h2>模型系列档案</h2></div>}
+    <div class="atlas-grid">{rows.map(item=><Card item={item}/>)}</div>
+  </main>
+</AppShell></BaseLayout>

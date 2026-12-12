@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "27 22 * * *"
 
 permissions:
   contents: read
@@ -25,8 +27,26 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Restore last successful public snapshots
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: src/data/generated
+          key: atlas-v1-${{ github.run_id }}
+          restore-keys: atlas-v1-
+      - name: Refresh public data
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm sync
       - name: Type-check, build and verify links
         run: pnpm build
+      - name: Save verified public snapshots
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        uses: actions/cache/save@v4
+        with:
+          path: src/data/generated
+          key: atlas-v1-${{ github.run_id }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

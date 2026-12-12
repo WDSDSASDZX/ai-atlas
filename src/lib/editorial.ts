@@ -4,10 +4,7 @@ export type DirectoryEntry = CollectionEntry<"directory">;
 export type DirectoryData = DirectoryEntry["data"];
 type Topic = DirectoryData["topics"][number];
 
-export const categories = {
-  knowledge: "知识", model: "模型", tool: "工具", project: "开源项目",
-  news: "技术动态", thought: "想法 / 灵感", note: "实践笔记",
-} satisfies Record<DirectoryData["category"], string>;
+export { categories } from "./catalog";
 
 export const topicLabels: Record<Topic, string> = {
   models: "模型架构与发布", coding: "AI 编程、Agent 与 MCP", deployment: "推理与部署",
@@ -77,15 +74,4 @@ export function groupEvents(entries: DirectoryEntry[]) {
 
 export function entryPath(entry: DirectoryEntry) {
   return "entry/" + entry.id + "/";
-}
-
-export function relatedEntries(entry: DirectoryEntry, entries: DirectoryEntry[]) {
-  const byId = new Map(entries.map(item => [item.id, item]));
-  const byPath = new Map(entries.map(item => [item.filePath, item]));
-  const resolve = (value: string) => byId.get(value) ?? byPath.get(value.replace(/^\//, ""));
-  const selected = (entry.data.related ?? []).map(resolve);
-  const linkedBack = entries.filter(item => item.data.related?.some(value => resolve(value)?.id === entry.id)).sort(byEventDate);
-  return [...new Set([...selected, ...linkedBack])]
-    .filter((item): item is DirectoryEntry => Boolean(item && item.id !== entry.id))
-    .slice(0, 6);
 }

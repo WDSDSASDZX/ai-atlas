@@ -1,0 +1,37 @@
+---
+const rows = ["内网办证申请流程", "图书馆楼层索引", "续借与归还", "每人最多借 8 本", "新员工培训时间"];
+---
+<section class="recall" aria-label="召回与重排模拟实验">
+  <label>候选数 K = <output id="k-value">3</output>
+    <input id="k-range" type="range" min="1" max="5" value="3" />
+  </label>
+  <label><input type="checkbox" id="rerank" /> 将借阅上限移到第二名</label>
+  <ol id="candidates">{rows.map((r,i) => <li data-hit={i === 0 || i === 3}>{r}{(i===0 || i===3) && " · 相关"}</li>)}</ol>
+  <strong id="score" aria-live="polite"></strong>
+</section>
+<script>
+  const range = document.querySelector<HTMLInputElement>("#k-range")!;
+  const reorder = document.querySelector<HTMLInputElement>("#rerank")!;
+  const list = document.querySelector("#candidates")!;
+  const rows = [...list.children];
+  function updateScores() {
+    const k = range.valueAsNumber;
+    document.querySelector("#k-value")!.textContent = String(k);
+    list.insertBefore(rows[3], reorder.checked ? rows[1] : rows[4]);
+    const top = [...list.children].slice(0,k);
+    rows.forEach(row => row.classList.toggle("included", top.includes(row)));
+    const hits = top.filter(row => row.getAttribute("data-hit")==="true").length;
+    document.querySelector("#score")!.textContent = "Recall@" + k + " = " + hits*50 + "%　 Precision@" + k + " = " + Math.round(hits/k*100) + "%";
+  }
+  range.oninput = reorder.onchange = updateScores;
+  updateScores();
+</script>
+<style>
+  .recall { background:var(--atlas-soft); padding:24px; border-radius:16px; }
+  label { display:block; margin-bottom:10px; }
+  input { accent-color:var(--atlas-accent); vertical-align:middle; }
+  ol { margin:18px 0; list-style:decimal inside; }
+  li { padding:6px 12px; color:var(--atlas-muted); }
+  .included { background:var(--atlas-bg); color:var(--atlas-ink); }
+  strong { color:var(--atlas-accent); }
+</style>

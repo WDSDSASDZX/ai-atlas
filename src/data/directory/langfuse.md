@@ -9,6 +9,7 @@ verifiedAt: "2026-11-24"
 topics: ["governance", "research", "coding"]
 tags: ["可观测性", "OpenTelemetry", "评测", "agent"]
 openness: "source"
+related: [src/data/directory/knowledge-ai-reliability.md]
 draft: false
 ---
 
@@ -28,3 +29,7 @@ draft: false
 
 - [项目文档](https://langfuse.com/docs)
 - [GitHub 发布记录](https://github.com/langfuse/langfuse/releases)
+
+## 动手验证
+
+将一次问答拆成检索和生成两段，统计各自延迟。

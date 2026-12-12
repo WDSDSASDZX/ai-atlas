@@ -9,6 +9,7 @@ verifiedAt: "2026-11-24"
 topics: ["rag", "multimodal"]
 tags: ["文档解析", "rag", "open-source"]
 openness: "source"
+related: [src/data/directory/knowledge-retrieval.md]
 draft: false
 ---
 
@@ -28,3 +29,7 @@ Docling 接收文档，产出带结构的 DoclingDocument，并支持导出 Mark
 
 - [项目文档](https://docling-project.github.io/docling/)
 - [GitHub 发布记录](https://github.com/docling-project/docling/releases)
+
+## 动手验证
+
+用一份跨页表格验证表头、行序和页码能否保留。

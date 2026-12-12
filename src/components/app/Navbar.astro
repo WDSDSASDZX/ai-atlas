@@ -10,17 +10,24 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
     <Logo />
     <div class="nav-links">
       {config.header.navbar.links.map(item => <a href={withBase(item.href)}
-        class:list={[{ active: currentPath === withBase(item.href).replace(/\/$/, "") }]}
         aria-current={currentPath === withBase(item.href).replace(/\/$/, "") ? "page" : undefined}
+        class:list={[{ active: currentPath === withBase(item.href).replace(/\/$/, "") || (item.href === "/projects/" && (currentPath.includes("/projects/") || currentPath.endsWith("/compare"))) }]}
         target={item.target} rel={item.target === "_blank" ? "noopener noreferrer" : undefined}>{item.name}</a>)}
     </div>
     <div class="nav-actions">
       <button id="theme-toggle" type="button" aria-label="切换深浅色" title="切换深浅色"><Icon name="tabler:contrast" /></button>
-      <a class="primary-button" href={config.header.actionButton.href} target="_blank" rel="noopener noreferrer"><Icon name="tabler:plus" />添加信息</a>
+      <a class="primary-button" id="global-library" href={withBase("library/")}><Icon name="tabler:search" />信息库</a>
     </div>
   </nav>
 </header>
 <script>
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      const input = document.querySelector<HTMLInputElement>("#search");
+      if (input) input.focus(); else document.querySelector<HTMLAnchorElement>("#global-library")?.click();
+    }
+  });
   const button = document.querySelector<HTMLButtonElement>("#theme-toggle");
   button?.addEventListener("click", () => {
     const dark = document.documentElement.classList.toggle("dark");

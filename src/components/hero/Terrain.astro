@@ -1,0 +1,47 @@
+---
+// A projected height field. Back-to-front strips hide the far slopes.
+const peaks = [[.39,.32,142,.14,.18],[.72,.48,112,.13,.19],[.54,.72,65,.16,.14],[.14,.64,46,.12,.14],[.82,.16,49,.12,.13]];
+function point(x:number,y:number) {
+  const z = peaks.reduce((h,[u,v,a,w,d])=>h + a*Math.exp(-0.5*(((x-u)/w)**2+((y-v)/d)**2)),0);
+  const ripple = 1 + .045*Math.sin(22*x+14*y)+.035*Math.cos(31*x-23*y);
+  return [177+443*x-157*y, 139+60*x+122*y-z*ripple].map(Math.round).join(",");
+}
+const axis = Array.from({length:49},(_,i)=>i/48);
+const lines = axis.map(y => axis.map(x => point(x,y)));
+const pins = [
+  {x:.39,y:.32,label:"RAG",tag:"rag",dy:30},
+  {x:.72,y:.48,label:"Agent",tag:"agent",dy:38},
+  {x:.14,y:.64,label:"LLM",tag:"inference",dy:40}
+];
+import { library } from "@lib/catalog";
+---
+<svg class="terrain" viewBox="0 -42 640 380" aria-label="技术主题地图" role="group">
+  <defs>
+    <linearGradient id="mount" x1="0" x2="0.8" y1="0" y2="1">
+      <stop stop-color="var(--summit)"/><stop offset="1" stop-color="var(--valley)"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".24"/></pattern>
+  </defs>
+  <rect x="25" y="-24" width="580" height="345" fill="url(#dots)"/>
+  <g stroke="currentColor" fill="none" opacity=".5">
+    <path d="M67 45h12m-6 -6v12 M551 250h12m-6 -6v12 M388 299h10m-5 -5v10"/>
+    <path d="M549 9l-7 26 7-6 7 6z" fill="currentColor"/><text x="545" y="3" font-size="11" stroke="none" fill="currentColor">N</text>
+  </g>
+  <g stroke="currentColor" stroke-width=".8" stroke-linejoin="round">
+    {lines.slice(1).map((row,i) => <g>
+      <polygon points={[...lines[i], ...[...row].reverse()].join(" ")} fill="url(#mount)" stroke-opacity=".68"/>
+      <path d={row.map((p,j)=>"M"+lines[i][j]+"L"+p).join("")} stroke-opacity=".42" />
+    </g>)}
+  </g>
+  {pins.map(pin => <g transform={"translate("+point(pin.x,pin.y)+")"}><a href={library({tag:pin.tag})} aria-label={"查看 "+pin.label+" 条目"}>
+    <circle r="11" fill="#ff7537" opacity=".18"/>
+    <circle r="5.5" fill="#ff7537" stroke="white" stroke-width="2"/>
+    <path d={"M0 -6V-"+pin.dy} stroke="#f0773c" stroke-width="1.5"/>
+    <rect x="-30" y={-pin.dy-25} width="60" height="26" rx="6" fill="var(--atlas-bg)" stroke="var(--atlas-line)"/>
+    <text y={-pin.dy-7} font-weight="600" font-size="15" text-anchor="middle" fill="var(--atlas-ink)">{pin.label}</text>
+  </a></g>)}
+</svg>
+<style>
+  .terrain { color:var(--wire); width:100%; display:block; }
+  a:hover text { fill:#f0773c; }
+</style>

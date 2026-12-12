@@ -1,0 +1,779 @@
+{
+  "date": "2026-12-12",
+  "items": [
+    {
+      "id": "deepseek-flash",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "release_date": "2026-10-17",
+      "limit": {
+        "context": 1048576,
+        "output": 393216
+      },
+      "cost": {
+        "input": 0.15,
+        "output": 0.6
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "tool_call": true,
+      "provider": "deepseek"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "release_date": "2026-08-13",
+      "limit": {
+        "context": 1048576,
+        "output": 393216
+      },
+      "cost": {
+        "input": 0.66,
+        "output": 1.98
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ]
+      },
+      "tool_call": true,
+      "provider": "deepseek"
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B-A3B",
+      "release_date": "2026-12-04",
+      "limit": {
+        "context": 1000000,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.06,
+        "output": 0.36
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ]
+      },
+      "tool_call": true,
+      "provider": "alibaba"
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "release_date": "2026-11-23",
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 1.4,
+        "output": 4.4
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "tool_call": true,
+      "provider": "alibaba"
+    },
+    {
+      "id": "qwen4-max",
+      "name": "Qwen4 Max",
+      "release_date": "2026-11-16",
+      "limit": {
+        "context": 1000000,
+        "output": 262144
+      },
+      "cost": {
+        "input": 1.413,
+        "output": 4.24
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "alibaba"
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "release_date": "2026-10-23",
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "cost": {
+        "input": 1.837,
+        "output": 9.611
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "tool_call": true,
+      "provider": "alibaba"
+    },
+    {
+      "id": "kimi-k3.1-pro-prime",
+      "name": "Kimi K3.1 Pro Prime",
+      "release_date": "2026-10-23",
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "cost": {
+        "input": 4,
+        "output": 20
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "tool_call": true,
+      "provider": "alibaba"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "release_date": "2026-11-09",
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 8,
+        "output": 40
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "anthropic"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "release_date": "2026-10-07",
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0.5
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "anthropic"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "release_date": "2026-09-28",
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 2,
+        "output": 10
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "anthropic"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "release_date": "2026-09-22",
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 4,
+        "output": 20
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "anthropic"
+    },
+    {
+      "id": "claude-fable-5-1",
+      "name": "Claude Fable 5.1",
+      "release_date": "2026-09-01",
+      "limit": {
+        "context": 1000000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 10,
+        "output": 50
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "anthropic"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "release_date": "2026-12-11",
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 8,
+        "output": 40
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf",
+          "audio"
+        ]
+      },
+      "tool_call": true,
+      "provider": "openai"
+    },
+    {
+      "id": "gpt-6-astra-healthcare",
+      "name": "GPT-6 Astra Healthcare",
+      "release_date": "2026-11-24",
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 10,
+        "output": 50
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "openai"
+    },
+    {
+      "id": "gpt-6.1-sol-healthcare",
+      "name": "GPT-6.1 Sol Healthcare",
+      "release_date": "2026-11-24",
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 2,
+        "output": 10
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "openai"
+    },
+    {
+      "id": "gpt-6.2-astra-healthcare",
+      "name": "GPT-6.2 Astra Healthcare",
+      "release_date": "2026-11-24",
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 8,
+        "output": 40
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "openai"
+    },
+    {
+      "id": "gpt-6.2-sol-healthcare",
+      "name": "GPT-6.2 Sol Healthcare",
+      "release_date": "2026-11-24",
+      "limit": {
+        "context": 1050000,
+        "output": 128000
+      },
+      "cost": {
+        "input": 2,
+        "output": 10
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "openai"
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "release_date": "2026-11-18",
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      },
+      "cost": {
+        "input": 3,
+        "output": 15
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "google"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "release_date": "2026-11-12",
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      },
+      "cost": {
+        "input": 1.5,
+        "output": 7.5
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "google"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "release_date": "2026-11-10",
+      "limit": {
+        "context": 1048576,
+        "output": 32768
+      },
+      "cost": {
+        "input": 4,
+        "output": 20
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "google"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "release_date": "2026-09-02",
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.75,
+        "output": 3.75
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "google"
+    },
+    {
+      "id": "gemini-flash-latest",
+      "name": "Gemini Flash Latest",
+      "release_date": "2026-09-02",
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.75,
+        "output": 3.75
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "google"
+    },
+    {
+      "id": "zai-glm-5-4",
+      "name": "GLM-5.4",
+      "release_date": "2026-11-23",
+      "limit": {
+        "context": 1048576,
+        "output": 128000
+      },
+      "cost": {
+        "input": 1.4,
+        "output": 4.4
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "tool_call": true,
+      "provider": "mistral"
+    },
+    {
+      "id": "mistral-large-4",
+      "name": "Mistral Large 4",
+      "release_date": "2026-10-05",
+      "limit": {
+        "context": 1048576,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.7,
+        "output": 2.1
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "mistral"
+    },
+    {
+      "id": "mistral-large-latest",
+      "name": "Mistral Large (latest)",
+      "release_date": "2026-10-05",
+      "limit": {
+        "context": 1048576,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.7,
+        "output": 2.1
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "mistral"
+    },
+    {
+      "id": "zai-glm-5-3-flash",
+      "name": "GLM-5.3-Flash",
+      "release_date": "2026-08-26",
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.15,
+        "output": 0.5
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "mistral"
+    },
+    {
+      "id": "zai-glm-5-3",
+      "name": "GLM-5.3",
+      "release_date": "2026-08-14",
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 1.4,
+        "output": 4.4
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ]
+      },
+      "tool_call": true,
+      "provider": "mistral"
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "release_date": "2026-11-23",
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 1.4,
+        "output": 4.4
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "zai"
+    },
+    {
+      "id": "glm-5.3-flashx-legal",
+      "name": "GLM-5.3-FlashX-Legal",
+      "release_date": "2026-11-02",
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.37,
+        "output": 1.25
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "zai"
+    },
+    {
+      "id": "glm-5.3-flashx",
+      "name": "GLM-5.3-FlashX",
+      "release_date": "2026-09-18",
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.37,
+        "output": 1.25
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "zai"
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "release_date": "2026-08-26",
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.15,
+        "output": 0.5
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ]
+      },
+      "tool_call": true,
+      "provider": "zai"
+    },
+    {
+      "id": "glm-5.3",
+      "name": "GLM-5.3",
+      "release_date": "2026-08-14",
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 1.4,
+        "output": 4.4
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ]
+      },
+      "tool_call": true,
+      "provider": "zai"
+    },
+    {
+      "id": "MiniMax-M4",
+      "name": "MiniMax-M4",
+      "release_date": "2026-12-03",
+      "limit": {
+        "context": 1000000,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.8,
+        "output": 3.1
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ]
+      },
+      "tool_call": true,
+      "provider": "minimax"
+    },
+    {
+      "id": "MiniMax-M3.1-Flash",
+      "name": "MiniMax-M3.1-Flash",
+      "release_date": "2026-10-19",
+      "limit": {
+        "context": 1000000,
+        "output": 524288
+      },
+      "cost": {
+        "input": 0.15,
+        "output": 0.6
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ]
+      },
+      "tool_call": true,
+      "provider": "minimax"
+    },
+    {
+      "id": "MiniMax-M3",
+      "name": "MiniMax-M3",
+      "release_date": "2026-06-01",
+      "limit": {
+        "context": 1000000,
+        "output": 524288
+      },
+      "cost": {
+        "input": 0.3,
+        "output": 1.2
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ]
+      },
+      "tool_call": true,
+      "provider": "minimax"
+    }
+  ]
+}

@@ -1,0 +1,947 @@
+{
+  "meituan-longcat/LongCat-Video": {
+    "date": "2026-12-12",
+    "stars": 9914,
+    "forks": 1764,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-11-15"
+  },
+  "modelcontextprotocol/servers": {
+    "date": "2026-12-12",
+    "stars": 92782,
+    "forks": 12063,
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "NVIDIA/Megatron-LM": {
+    "date": "2026-12-12",
+    "stars": 18689,
+    "forks": 4863,
+    "language": "Python",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "milvus-io/milvus": {
+    "date": "2026-12-12",
+    "stars": 46853,
+    "forks": 4368,
+    "language": "Go",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "opendatalab/MinerU": {
+    "date": "2026-12-12",
+    "stars": 85099,
+    "forks": 7008,
+    "language": "Python",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "mlflow/mlflow": {
+    "date": "2026-12-12",
+    "stars": 29197,
+    "forks": 6736,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "ml-explore/mlx": {
+    "date": "2026-12-12",
+    "stars": 29472,
+    "forks": 2536,
+    "language": "C++",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "google-deepmind/mujoco": {
+    "date": "2026-12-12",
+    "stars": 18927,
+    "forks": 2287,
+    "language": "C++",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "ollama/ollama": {
+    "date": "2026-12-12",
+    "stars": 189923,
+    "forks": 19557,
+    "language": "Go",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "microsoft/onnxruntime": {
+    "date": "2026-12-12",
+    "stars": 129,
+    "forks": 76,
+    "language": "C++",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "open-webui/open-webui": {
+    "date": "2026-12-12",
+    "stars": 160873,
+    "forks": 23324,
+    "language": "Svelte",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "openai/openai-agents-python": {
+    "date": "2026-12-12",
+    "stars": 31163,
+    "forks": 5219,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "anomalyco/opencode": {
+    "date": "2026-12-12",
+    "stars": 232551,
+    "forks": 31880,
+    "language": "TypeScript",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "open-compass/opencompass": {
+    "date": "2026-12-12",
+    "stars": 7692,
+    "forks": 943,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "opencv/opencv": {
+    "date": "2026-12-12",
+    "stars": 91997,
+    "forks": 57160,
+    "language": "C++",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "OpenHands/OpenHands": {
+    "date": "2026-12-12",
+    "stars": 95399,
+    "forks": 12815,
+    "language": "TypeScript",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "PaddlePaddle/PaddleOCR": {
+    "date": "2026-12-12",
+    "stars": 94239,
+    "forks": 11802,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-03"
+  },
+  "huggingface/peft": {
+    "date": "2026-12-12",
+    "stars": 21998,
+    "forks": 2731,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "pgvector/pgvector": {
+    "date": "2026-12-12",
+    "stars": 24009,
+    "forks": 1433,
+    "language": "C",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "Arize-ai/phoenix": {
+    "date": "2026-12-12",
+    "stars": 12631,
+    "forks": 1380,
+    "language": "Python",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "pola-rs/polars": {
+    "date": "2026-12-12",
+    "stars": 40820,
+    "forks": 3318,
+    "language": "Rust",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "promptfoo/promptfoo": {
+    "date": "2026-12-12",
+    "stars": 28285,
+    "forks": 3005,
+    "language": "TypeScript",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "pydantic/pydantic-ai": {
+    "date": "2026-12-12",
+    "stars": 21659,
+    "forks": 3451,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "pytorch/pytorch": {
+    "date": "2026-12-12",
+    "stars": 105932,
+    "forks": 30629,
+    "language": "Python",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "qdrant/qdrant": {
+    "date": "2026-12-12",
+    "stars": 36002,
+    "forks": 2910,
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "vibrantlabsai/ragas": {
+    "date": "2026-12-12",
+    "stars": 16591,
+    "forks": 1911,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-11-14"
+  },
+  "infiniflow/ragflow": {
+    "date": "2026-12-12",
+    "stars": 95465,
+    "forks": 11593,
+    "language": "Go",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "ray-project/ray": {
+    "date": "2026-12-12",
+    "stars": 44508,
+    "forks": 8378,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "huggingface/safetensors": {
+    "date": "2026-12-12",
+    "stars": 4145,
+    "forks": 436,
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "scikit-learn/scikit-learn": {
+    "date": "2026-12-12",
+    "stars": 68491,
+    "forks": 27788,
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "facebookresearch/segment-anything": {
+    "date": "2026-12-12",
+    "stars": 55244,
+    "forks": 6418,
+    "language": "Jupyter Notebook",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2024-09-18"
+  },
+  "huggingface/sentence-transformers": {
+    "date": "2026-12-12",
+    "stars": 19369,
+    "forks": 3097,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "sgl-project/sglang": {
+    "date": "2026-12-12",
+    "stars": 39730,
+    "forks": 11452,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "huggingface/smolagents": {
+    "date": "2026-12-12",
+    "stars": 30784,
+    "forks": 3335,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "DLR-RM/stable-baselines3": {
+    "date": "2026-12-12",
+    "stars": 14120,
+    "forks": 2185,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "streamlit/streamlit": {
+    "date": "2026-12-12",
+    "stars": 46736,
+    "forks": 4473,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "tensorflow/tensorflow": {
+    "date": "2026-12-12",
+    "stars": 201292,
+    "forks": 77187,
+    "language": "C++",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "NVIDIA/TensorRT-LLM": {
+    "date": "2026-12-12",
+    "stars": 15252,
+    "forks": 3022,
+    "language": "Python",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "tesseract-ocr/tesseract": {
+    "date": "2026-12-12",
+    "stars": 77893,
+    "forks": 10946,
+    "language": "C++",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-10"
+  },
+  "huggingface/tokenizers": {
+    "date": "2026-12-12",
+    "stars": 11450,
+    "forks": 1314,
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-10"
+  },
+  "meta-pytorch/torchtune": {
+    "date": "2026-12-12",
+    "stars": 5832,
+    "forks": 778,
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "pushed": "2026-11-19"
+  },
+  "huggingface/transformers": {
+    "date": "2026-12-12",
+    "stars": 169742,
+    "forks": 35468,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "triton-inference-server/server": {
+    "date": "2026-12-12",
+    "stars": 11196,
+    "forks": 1885,
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "huggingface/trl": {
+    "date": "2026-12-12",
+    "stars": 19969,
+    "forks": 3205,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "unslothai/unsloth": {
+    "date": "2026-12-12",
+    "stars": 83524,
+    "forks": 8037,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "volcengine/verl": {
+    "date": "2026-12-12",
+    "stars": 24542,
+    "forks": 5057,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "vllm-project/vllm": {
+    "date": "2026-12-12",
+    "stars": 98688,
+    "forks": 26086,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "weaviate/weaviate": {
+    "date": "2026-12-12",
+    "stars": 16993,
+    "forks": 1450,
+    "language": "Go",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "ggml-org/whisper.cpp": {
+    "date": "2026-12-12",
+    "stars": 56097,
+    "forks": 6416,
+    "language": "C++",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "openai/whisper": {
+    "date": "2026-12-12",
+    "stars": 114578,
+    "forks": 13877,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-08-31"
+  },
+  "dmlc/xgboost": {
+    "date": "2026-12-12",
+    "stars": 29067,
+    "forks": 9017,
+    "language": "C++",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "huggingface/accelerate": {
+    "date": "2026-12-12",
+    "stars": 9976,
+    "forks": 1638,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-11-30"
+  },
+  "Aider-AI/aider": {
+    "date": "2026-12-12",
+    "stars": 50441,
+    "forks": 5177,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-05-22"
+  },
+  "microsoft/autogen": {
+    "date": "2026-12-12",
+    "stars": 61986,
+    "forks": 9464,
+    "language": "Python",
+    "license": "CC-BY-4.0",
+    "archived": true,
+    "pushed": "2026-11-12"
+  },
+  "axolotl-ai-cloud/axolotl": {
+    "date": "2026-12-12",
+    "stars": 12787,
+    "forks": 1494,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "bentoml/BentoML": {
+    "date": "2026-12-12",
+    "stars": 8976,
+    "forks": 1083,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-10"
+  },
+  "chroma-core/chroma": {
+    "date": "2026-12-12",
+    "stars": 29864,
+    "forks": 2667,
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "cline/cline": {
+    "date": "2026-12-12",
+    "stars": 72194,
+    "forks": 8098,
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "Comfy-Org/ComfyUI": {
+    "date": "2026-12-12",
+    "stars": 150971,
+    "forks": 18123,
+    "language": "Python",
+    "license": "GPL-3.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "continuedev/continue": {
+    "date": "2026-12-12",
+    "stars": 36660,
+    "forks": 5630,
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-09"
+  },
+  "lllyasviel/ControlNet": {
+    "date": "2026-12-12",
+    "stars": 34176,
+    "forks": 3005,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2024-02-25"
+  },
+  "FunAudioLLM/CosyVoice": {
+    "date": "2026-12-12",
+    "stars": 24717,
+    "forks": 2837,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "crewAIInc/crewAI": {
+    "date": "2026-12-12",
+    "stars": 61772,
+    "forks": 9486,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "huggingface/datasets": {
+    "date": "2026-12-12",
+    "stars": 22236,
+    "forks": 3736,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-10"
+  },
+  "confident-ai/deepeval": {
+    "date": "2026-12-12",
+    "stars": 20203,
+    "forks": 2400,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "deepspeedai/DeepSpeed": {
+    "date": "2026-12-12",
+    "stars": 43417,
+    "forks": 5120,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "facebookresearch/detectron2": {
+    "date": "2026-12-12",
+    "stars": 35031,
+    "forks": 7927,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-08"
+  },
+  "huggingface/diffusers": {
+    "date": "2026-12-12",
+    "stars": 35091,
+    "forks": 7564,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "langgenius/dify": {
+    "date": "2026-12-12",
+    "stars": 162880,
+    "forks": 25765,
+    "language": "Python",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "docling-project/docling": {
+    "date": "2026-12-12",
+    "stars": 71862,
+    "forks": 5599,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "stanfordnlp/dspy": {
+    "date": "2026-12-12",
+    "stars": 39494,
+    "forks": 3613,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "duckdb/duckdb": {
+    "date": "2026-12-12",
+    "stars": 43924,
+    "forks": 4303,
+    "language": "C++",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "treeverse/dvc": {
+    "date": "2026-12-12",
+    "stars": 16042,
+    "forks": 1363,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-01"
+  },
+  "JaidedAI/EasyOCR": {
+    "date": "2026-12-12",
+    "stars": 30209,
+    "forks": 3637,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-11-13"
+  },
+  "facebookresearch/faiss": {
+    "date": "2026-12-12",
+    "stars": 42105,
+    "forks": 4711,
+    "language": "C++",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "SYSTRAN/faster-whisper": {
+    "date": "2026-12-12",
+    "stars": 27451,
+    "forks": 2382,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-11-25"
+  },
+  "jlowin/fastmcp": {
+    "date": "2026-12-12",
+    "stars": 28950,
+    "forks": 2725,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "FlagOpen/FlagEmbedding": {
+    "date": "2026-12-12",
+    "stars": 12416,
+    "forks": 964,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-10-27"
+  },
+  "Dao-AILab/flash-attention": {
+    "date": "2026-12-12",
+    "stars": 25426,
+    "forks": 3300,
+    "language": "Python",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "FlowiseAI/Flowise": {
+    "date": "2026-12-12",
+    "stars": 55613,
+    "forks": 25082,
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "archived": true,
+    "pushed": "2026-08-13"
+  },
+  "modelscope/FunASR": {
+    "date": "2026-12-12",
+    "stars": 21284,
+    "forks": 2164,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-08"
+  },
+  "gradio-app/gradio": {
+    "date": "2026-12-12",
+    "stars": 44283,
+    "forks": 3710,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "Farama-Foundation/Gymnasium": {
+    "date": "2026-12-12",
+    "stars": 12913,
+    "forks": 1570,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-08"
+  },
+  "deepset-ai/haystack": {
+    "date": "2026-12-12",
+    "stars": 27212,
+    "forks": 3576,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "UKGovernmentBEIS/inspect_ai": {
+    "date": "2026-12-12",
+    "stars": 3507,
+    "forks": 1079,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "invoke-ai/InvokeAI": {
+    "date": "2026-12-12",
+    "stars": 29331,
+    "forks": 3165,
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "jax-ml/jax": {
+    "date": "2026-12-12",
+    "stars": 36761,
+    "forks": 3990,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "keras-team/keras": {
+    "date": "2026-12-12",
+    "stars": 64478,
+    "forks": 19807,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "HumanSignal/label-studio": {
+    "date": "2026-12-12",
+    "stars": 28859,
+    "forks": 3825,
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "lancedb/lancedb": {
+    "date": "2026-12-12",
+    "stars": 12072,
+    "forks": 1242,
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "langchain-ai/langchain": {
+    "date": "2026-12-12",
+    "stars": 150688,
+    "forks": 25283,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "langflow-ai/langflow": {
+    "date": "2026-12-12",
+    "stars": 157235,
+    "forks": 10502,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "langfuse/langfuse": {
+    "date": "2026-12-12",
+    "stars": 38520,
+    "forks": 4448,
+    "language": "TypeScript",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "langchain-ai/langgraph": {
+    "date": "2026-12-12",
+    "stars": 46216,
+    "forks": 8028,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "huggingface/lerobot": {
+    "date": "2026-12-12",
+    "stars": 29405,
+    "forks": 6245,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "danny-avila/LibreChat": {
+    "date": "2026-12-12",
+    "stars": 48123,
+    "forks": 9929,
+    "language": "TypeScript",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "Lightning-AI/pytorch-lightning": {
+    "date": "2026-12-12",
+    "stars": 31508,
+    "forks": 3904,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-07"
+  },
+  "HKUDS/LightRAG": {
+    "date": "2026-12-12",
+    "stars": 41124,
+    "forks": 5898,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "BerriAI/litellm": {
+    "date": "2026-12-12",
+    "stars": 64983,
+    "forks": 14007,
+    "language": "Python",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "ggml-org/llama.cpp": {
+    "date": "2026-12-12",
+    "stars": 138870,
+    "forks": 27061,
+    "language": "C++",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "hiyouga/LLaMA-Factory": {
+    "date": "2026-12-12",
+    "stars": 76514,
+    "forks": 9441,
+    "language": "Python",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "run-llama/llama_index": {
+    "date": "2026-12-12",
+    "stars": 53233,
+    "forks": 8790,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-11"
+  },
+  "EleutherAI/lm-evaluation-harness": {
+    "date": "2026-12-12",
+    "stars": 14653,
+    "forks": 3914,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-09"
+  },
+  "mudler/LocalAI": {
+    "date": "2026-12-12",
+    "stars": 50827,
+    "forks": 4686,
+    "language": "Go",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-12"
+  },
+  "modelcontextprotocol/python-sdk": {
+    "date": "2026-12-12",
+    "stars": 25132,
+    "forks": 4236,
+    "language": "Python",
+    "license": "MIT",
+    "archived": false,
+    "pushed": "2026-12-11"
+  }
+}

@@ -9,6 +9,7 @@ verifiedAt: "2026-11-24"
 topics: ["multimodal", "research"]
 tags: ["multimodal", "图像生成", "open-source"]
 openness: "source"
+related: [src/data/directory/knowledge-generative-media.md]
 draft: false
 ---
 
@@ -28,3 +29,7 @@ Diffusers 适合以脚本控制张量、推理路径和生成参数。ComfyUI �
 
 - [项目文档](https://huggingface.co/docs/diffusers/)
 - [GitHub 发布记录](https://github.com/huggingface/diffusers/releases)
+
+## 动手验证
+
+固定种子与提示词，对照不同调度器的步数和耗时。

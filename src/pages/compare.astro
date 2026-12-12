@@ -1,0 +1,75 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import AppShell from "@components/app/AppShell.astro";
+import { getListings } from "@lib/getListings";
+import { kind, repoFor, url } from "@lib/catalog";
+import { withBase } from "@util/paths";
+const rows = (await getListings()).filter(i=>kind(i)==="project").sort((a,b)=>a.data.title.localeCompare(b.data.title,"en"));
+const groups = [
+  ["文档解析","docling","mineru","paddleocr"],
+  ["向量检索","qdrant","milvus","chroma"],
+  ["模型推理","vllm","sglang","llama-cpp"],
+  ["智能体","langchain","langgraph","crewai"]
+].filter(([, ...ids])=>ids.every(id=>rows.some(r=>r.id===id)));
+---
+<BaseLayout title="开源项目对比"><AppShell>
+  <main id="main-content" class="atlas-main channel">
+    <a class="back-link" href={withBase("projects/")}>← 返回开源项目</a>
+    <div class="release-heading"><h1>开源项目对比</h1></div>
+    <p class="caption">按任务选一组，或自行选择最多三个项目。仓库统计附有快照日期，空缺项请到项目原仓库核实。</p>
+    <div class="hot">{groups.map(([title,...ids])=><a href={"?ids="+ids.join(",")}>{title}</a>)}</div>
+    <div class="comparison">
+      {[1,2,3].map((i)=><div>
+        <select aria-label={"项目 "+i}><option value="">选择项目</option>{rows.map(item=><option value={item.id}>{item.data.title}</option>)}</select>
+        <div class="compare-slot"></div>
+      </div>)}
+    </div>
+    {rows.map(item=>{
+      const r=repoFor(item);
+      return <template id={"compare-"+item.id}>
+        <section>
+          <h2><a href={url(item.id)}>{item.data.title} ↗</a></h2>
+          <p>{item.data.description}</p>
+          <dl>
+            <dt>方向</dt><dd>{item.data.tags.join(" · ")}</dd>
+            <dt>主要语言</dt><dd>{r?.language ?? "—"}</dd>
+            <dt>许可证（GitHub 识别）</dt><dd>{r?.license && r.license!=="NOASSERTION" ? r.license : "请核实仓库"}</dd>
+            <dt>Star / Fork</dt><dd>{r ? r.stars.toLocaleString("en")+" / "+r.forks.toLocaleString("en") : "—"}</dd>
+            <dt>仓库状态</dt><dd>{!r ? "—" : r.archived ? "已归档" : "未归档"}</dd>
+            <dt>快照日期</dt><dd>{r?.date ?? "—"}</dd>
+          </dl>
+          <a class="secondary-button" href={url(item.id)}>阅读档案 →</a>
+        </section>
+      </template>;
+    })}
+  </main>
+</AppShell></BaseLayout>
+<script>
+  const inputs=[...document.querySelectorAll<HTMLSelectElement>(".comparison select")];
+  const ids=(new URLSearchParams(location.search).get("ids") ?? "docling,mineru,paddleocr").split(",");
+  function render(){
+    const choices=inputs.map(i=>i.value);
+    inputs.forEach(input=>{
+      for(const option of input.options) option.disabled=!!option.value && option.value!==input.value && choices.includes(option.value);
+      const template=document.getElementById("compare-"+input.value) as HTMLTemplateElement | null;
+      input.nextElementSibling!.replaceChildren(...(template ? [template.content.cloneNode(true)] : []));
+    });
+    history.replaceState(null,"","?ids="+choices.join(","));
+  }
+  inputs.forEach((input,i)=>{
+    input.value=ids.indexOf(ids[i])===i ? ids[i] : "";
+    input.onchange=render;
+  });
+  render();
+</script>
+<style>
+  .comparison { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:24px; }
+  select { width:100%; padding:10px; background:var(--atlas-soft); border:1px solid var(--atlas-line); border-radius:10px; }
+  section { margin-top:16px; padding:20px; border:1px solid var(--atlas-line); border-radius:12px; }
+  h2 { font-size:22px; font-weight:600; color:var(--atlas-accent); overflow-wrap:anywhere; }
+  section p { margin:12px 0; font-size:14px; min-height:6.8em; }
+  dl { font-size:14px; margin-bottom:20px; }
+  dt { color:var(--atlas-muted); border-top:1px solid var(--atlas-line); padding-top:9px; }
+  dd { padding-bottom:9px; overflow-wrap:anywhere; }
+  @media(max-width:720px){ .comparison { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; } .comparison>div { flex:0 0 76%; scroll-snap-align:start; } }
+</style>

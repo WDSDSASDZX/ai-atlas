@@ -1,0 +1,44 @@
+---
+import { Icon } from "astro-icon/components";
+import { getEvents, isEdition, byEventDate } from "@lib/editorial";
+import { getListings } from "@lib/getListings";
+import { withBase } from "@util/paths";
+import { categories, channels, kind, type Kind } from "@lib/catalog";
+import models from "../../data/generated/models.json";
+import Card from "./cards/index.astro";
+import RecentUpdates from "./RecentUpdates.astro";
+const listings = await getListings();
+const events = getEvents(listings);
+const edition = listings.filter(isEdition).sort(byEventDate)[0];
+const editionTags = edition?.data.tags.filter(tag => /^\d{4}-\d{2}-月度$/.test(tag)) ?? [];
+const issueEvents = editionTags.length ? events.filter(entry => entry.data.tags.some(tag => editionTags.includes(tag))) : events;
+const publishedFocus = issueEvents.filter(entry => entry.data.featured);
+const focus = [...publishedFocus.filter(entry => entry.data.takeaway), ...publishedFocus.filter(entry => !entry.data.takeaway)].slice(0, 5);
+const stats: [Kind,string][] = [["knowledge","book-2"],["project","brand-github"],["model","cube"],["tool","tools"],["paper","files"],["lab","flask"]];
+const picks = ["ragflow","dify","llama-cpp","langgraph","qdrant","vllm"].flatMap(id=>listings.filter(item=>item.id===id));
+---
+<nav class="shelf" aria-label="按类别浏览">
+  {stats.map(([key,icon]) => <a href={withBase(channels[key]+"/")}>
+    <span><Icon name={"tabler:"+icon}/></span>
+    <div><strong>{key==="model" ? models.items.length : listings.filter(i=>kind(i)===key).length}</strong>
+      <small>{key==="knowledge" ? "知识笔记" : key==="model" ? "模型规格" : key==="lab" ? "实战实验" : categories[key]}</small></div>
+  </a>)}
+</nav>
+<div class="dashboard">
+  <section>
+    <div class="release-heading"><h2><Icon name="tabler:brand-github"/>精选开源项目</h2><a href={withBase("projects/")}>全部项目 →</a></div>
+    <div class="atlas-grid">{picks.map(item=><Card item={item}/>)}</div>
+  </section>
+  <section>
+    <div class="release-heading"><h2><Icon name="tabler:activity"/>近期动态</h2><a href={withBase("updates/")}>版本归档 →</a></div>
+    <RecentUpdates/>
+  </section>
+</div>
+<section class="release-section">
+  <div class="release-heading"><h2>本期重点</h2><a href={withBase("timeline/")}>技术时间线 →</a></div>
+  {edition && <a class="relation" href={withBase("entry/"+edition.id+"/")}><small>月度导读</small><strong>{edition.data.title}</strong><span>→</span></a>}
+  {(focus.length ? focus : events.slice(0,5)).map(item=><a class="result-row" href={withBase("entry/"+item.id+"/")}><strong>{item.data.title}</strong><p>{item.data.eventDate} · {item.data.takeaway || item.data.description}</p></a>)}
+</section>
+<a class="topic-link" href={withBase("topics/rag/")}><div><span class="eyebrow">专题学习 · RAG</span><h2>从文档解析到有据可查的回答</h2></div><span>开始学习 →</span></a>
+<div class="release-heading"><h2>论文导读</h2><a href={withBase("papers/")}>全部论文 →</a></div>
+<div class="atlas-grid">{listings.filter(i=>kind(i)==="paper").slice(0,3).map(item=><Card item={item}/>)}</div>

@@ -1,0 +1,584 @@
+{
+  "modelcontextprotocol/servers": {
+    "tag": "v2.8.0",
+    "link": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0",
+    "date": "2026-12-11",
+    "checked": "2026-12-12"
+  },
+  "NVIDIA/Megatron-LM": {
+    "tag": "core_v0.20.1",
+    "link": "https://github.com/NVIDIA/Megatron-LM/releases/tag/core_v0.20.1",
+    "date": "2026-11-20",
+    "checked": "2026-12-12"
+  },
+  "milvus-io/milvus": {
+    "tag": "v3.0.7",
+    "link": "https://github.com/milvus-io/milvus/releases/tag/v3.0.7",
+    "date": "2026-11-30",
+    "checked": "2026-12-12"
+  },
+  "opendatalab/MinerU": {
+    "tag": "mineru-4.4.5-released",
+    "link": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.5-released",
+    "date": "2026-12-12",
+    "checked": "2026-12-12"
+  },
+  "mlflow/mlflow": {
+    "tag": "v3.18.1",
+    "link": "https://github.com/mlflow/mlflow/releases/tag/v3.18.1",
+    "date": "2026-12-09",
+    "checked": "2026-12-12"
+  },
+  "ml-explore/mlx": {
+    "tag": "v0.32.5",
+    "link": "https://github.com/ml-explore/mlx/releases/tag/v0.32.5",
+    "date": "2026-11-25",
+    "checked": "2026-12-12"
+  },
+  "google-deepmind/mujoco": {
+    "tag": "4.1.0",
+    "link": "https://github.com/google-deepmind/mujoco/releases/tag/4.1.0",
+    "date": "2026-12-02",
+    "checked": "2026-12-12"
+  },
+  "ollama/ollama": {
+    "tag": "v0.40.22",
+    "link": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+    "date": "2026-12-06",
+    "checked": "2026-12-12"
+  },
+  "microsoft/onnxruntime": {
+    "tag": "v1.32.0",
+    "link": "https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0",
+    "date": "2026-11-13",
+    "checked": "2026-12-12"
+  },
+  "open-webui/open-webui": {
+    "tag": "v0.14.0",
+    "link": "https://github.com/open-webui/open-webui/releases/tag/v0.14.0",
+    "date": "2026-12-08",
+    "checked": "2026-12-12"
+  },
+  "openai/openai-agents-python": {
+    "tag": "v0.27.0",
+    "link": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+    "date": "2026-12-10",
+    "checked": "2026-12-12"
+  },
+  "anomalyco/opencode": {
+    "tag": "v2.5.1",
+    "link": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
+    "date": "2026-12-10",
+    "checked": "2026-12-12"
+  },
+  "open-compass/opencompass": {
+    "tag": "0.5.5",
+    "link": "https://github.com/open-compass/opencompass/releases/tag/0.5.5",
+    "date": "2026-11-06",
+    "checked": "2026-12-12"
+  },
+  "opencv/opencv": {
+    "tag": "5.1.0",
+    "link": "https://github.com/opencv/opencv/releases/tag/5.1.0",
+    "date": "2026-11-06",
+    "checked": "2026-12-12"
+  },
+  "OpenHands/OpenHands": {
+    "tag": "v1.53.0",
+    "link": "https://github.com/OpenHands/OpenHands/releases/tag/v1.53.0",
+    "date": "2026-12-11",
+    "checked": "2026-12-12"
+  },
+  "PaddlePaddle/PaddleOCR": {
+    "tag": "v3.8.0",
+    "link": "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.8.0",
+    "date": "2026-12-03",
+    "checked": "2026-12-12"
+  },
+  "huggingface/peft": {
+    "tag": "v0.22.0",
+    "link": "https://github.com/huggingface/peft/releases/tag/v0.22.0",
+    "date": "2026-11-19",
+    "checked": "2026-12-12"
+  },
+  "Arize-ai/phoenix": {
+    "tag": "arize-phoenix-client-v5.0.0",
+    "link": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-client-v5.0.0",
+    "date": "2026-12-12",
+    "checked": "2026-12-12"
+  },
+  "pola-rs/polars": {
+    "tag": "py-2.2.0",
+    "link": "https://github.com/pola-rs/polars/releases/tag/py-2.2.0",
+    "date": "2026-11-25",
+    "checked": "2026-12-12"
+  },
+  "promptfoo/promptfoo": {
+    "tag": "0.127.0",
+    "link": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+    "date": "2026-12-03",
+    "checked": "2026-12-12"
+  },
+  "pydantic/pydantic-ai": {
+    "tag": "v2.81.0",
+    "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0",
+    "date": "2026-12-12",
+    "checked": "2026-12-12"
+  },
+  "pytorch/pytorch": {
+    "tag": "v2.15.0",
+    "link": "https://github.com/pytorch/pytorch/releases/tag/v2.15.0",
+    "date": "2026-10-29",
+    "checked": "2026-12-12"
+  },
+  "qdrant/qdrant": {
+    "tag": "v1.20.3",
+    "link": "https://github.com/qdrant/qdrant/releases/tag/v1.20.3",
+    "date": "2026-12-01",
+    "checked": "2026-12-12"
+  },
+  "vibrantlabsai/ragas": {
+    "tag": "v0.4.4",
+    "link": "https://github.com/vibrantlabsai/ragas/releases/tag/v0.4.4",
+    "date": "2026-11-14",
+    "checked": "2026-12-12"
+  },
+  "infiniflow/ragflow": {
+    "tag": "v1.1.0",
+    "link": "https://github.com/infiniflow/ragflow/releases/tag/v1.1.0",
+    "date": "2026-12-07",
+    "checked": "2026-12-12"
+  },
+  "ray-project/ray": {
+    "tag": "ray-2.61.0",
+    "link": "https://github.com/ray-project/ray/releases/tag/ray-2.61.0",
+    "date": "2026-12-05",
+    "checked": "2026-12-12"
+  },
+  "huggingface/safetensors": {
+    "tag": "v0.8.0",
+    "link": "https://github.com/safetensors/safetensors/releases/tag/v0.8.0",
+    "date": "2026-06-09",
+    "checked": "2026-12-12"
+  },
+  "scikit-learn/scikit-learn": {
+    "tag": "1.10.0",
+    "link": "https://github.com/scikit-learn/scikit-learn/releases/tag/1.10.0",
+    "date": "2026-12-10",
+    "checked": "2026-12-12"
+  },
+  "huggingface/sentence-transformers": {
+    "tag": "v6.3.0",
+    "link": "https://github.com/huggingface/sentence-transformers/releases/tag/v6.3.0",
+    "date": "2026-11-11",
+    "checked": "2026-12-12"
+  },
+  "sgl-project/sglang": {
+    "tag": "v1.0.0",
+    "link": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+    "date": "2026-12-05",
+    "checked": "2026-12-12"
+  },
+  "huggingface/smolagents": {
+    "tag": "v1.26.0",
+    "link": "https://github.com/huggingface/smolagents/releases/tag/v1.26.0",
+    "date": "2026-05-29",
+    "checked": "2026-12-12"
+  },
+  "DLR-RM/stable-baselines3": {
+    "tag": "v2.9.2",
+    "link": "https://github.com/DLR-RM/stable-baselines3/releases/tag/v2.9.2",
+    "date": "2026-10-26",
+    "checked": "2026-12-12"
+  },
+  "streamlit/streamlit": {
+    "tag": "1.68.0",
+    "link": "https://github.com/streamlit/streamlit/releases/tag/1.68.0",
+    "date": "2026-12-02",
+    "checked": "2026-12-12"
+  },
+  "tensorflow/tensorflow": {
+    "tag": "v2.22.0",
+    "link": "https://github.com/tensorflow/tensorflow/releases/tag/v2.22.0",
+    "date": "2026-12-01",
+    "checked": "2026-12-12"
+  },
+  "NVIDIA/TensorRT-LLM": {
+    "tag": "v1.3.0",
+    "link": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0",
+    "date": "2026-11-20",
+    "checked": "2026-12-12"
+  },
+  "tesseract-ocr/tesseract": {
+    "tag": "5.5.5",
+    "link": "https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.5",
+    "date": "2026-11-27",
+    "checked": "2026-12-12"
+  },
+  "huggingface/tokenizers": {
+    "tag": "v0.23.3",
+    "link": "https://github.com/huggingface/tokenizers/releases/tag/v0.23.3",
+    "date": "2026-10-09",
+    "checked": "2026-12-12"
+  },
+  "meta-pytorch/torchtune": {
+    "tag": "v0.6.1",
+    "link": "https://github.com/meta-pytorch/torchtune/releases/tag/v0.6.1",
+    "date": "2025-04-08",
+    "checked": "2026-12-12"
+  },
+  "huggingface/transformers": {
+    "tag": "v5.27.1",
+    "link": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+    "date": "2026-12-11",
+    "checked": "2026-12-12"
+  },
+  "triton-inference-server/server": {
+    "tag": "v2.75.0",
+    "link": "https://github.com/triton-inference-server/server/releases/tag/v2.75.0",
+    "date": "2026-11-18",
+    "checked": "2026-12-12"
+  },
+  "huggingface/trl": {
+    "tag": "v1.20.0",
+    "link": "https://github.com/huggingface/trl/releases/tag/v1.20.0",
+    "date": "2026-12-09",
+    "checked": "2026-12-12"
+  },
+  "unslothai/unsloth": {
+    "tag": "v0.1.933-beta",
+    "link": "https://github.com/unslothai/unsloth/releases/tag/v0.1.933-beta",
+    "date": "2026-12-11",
+    "checked": "2026-12-12"
+  },
+  "volcengine/verl": {
+    "tag": "v0.10.0",
+    "link": "https://github.com/verl-project/verl/releases/tag/v0.10.0",
+    "date": "2026-12-03",
+    "checked": "2026-12-12"
+  },
+  "vllm-project/vllm": {
+    "tag": "v0.35.0",
+    "link": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+    "date": "2026-12-08",
+    "checked": "2026-12-12"
+  },
+  "weaviate/weaviate": {
+    "tag": "v1.41.3",
+    "link": "https://github.com/weaviate/weaviate/releases/tag/v1.41.3",
+    "date": "2026-12-10",
+    "checked": "2026-12-12"
+  },
+  "ggml-org/whisper.cpp": {
+    "tag": "v1.9.6",
+    "link": "https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6",
+    "date": "2026-11-24",
+    "checked": "2026-12-12"
+  },
+  "openai/whisper": {
+    "tag": "v20250625",
+    "link": "https://github.com/openai/whisper/releases/tag/v20250625",
+    "date": "2025-06-26",
+    "checked": "2026-12-12"
+  },
+  "dmlc/xgboost": {
+    "tag": "v3.4.2",
+    "link": "https://github.com/dmlc/xgboost/releases/tag/v3.4.2",
+    "date": "2026-09-15",
+    "checked": "2026-12-12"
+  },
+  "huggingface/accelerate": {
+    "tag": "v1.16.0",
+    "link": "https://github.com/huggingface/accelerate/releases/tag/v1.16.0",
+    "date": "2026-11-17",
+    "checked": "2026-12-12"
+  },
+  "Aider-AI/aider": {
+    "tag": "v0.86.0",
+    "link": "https://github.com/Aider-AI/aider/releases/tag/v0.86.0",
+    "date": "2025-08-10",
+    "checked": "2026-12-12"
+  },
+  "axolotl-ai-cloud/axolotl": {
+    "tag": "v0.21.1",
+    "link": "https://github.com/axolotl-ai-cloud/axolotl/releases/tag/v0.21.1",
+    "date": "2026-10-27",
+    "checked": "2026-12-12"
+  },
+  "bentoml/BentoML": {
+    "tag": "v1.4.40",
+    "link": "https://github.com/bentoml/BentoML/releases/tag/v1.4.40",
+    "date": "2026-10-24",
+    "checked": "2026-12-12"
+  },
+  "chroma-core/chroma": {
+    "tag": "1.5.9",
+    "link": "https://github.com/chroma-core/chroma/releases/tag/1.5.9",
+    "date": "2026-05-05",
+    "checked": "2026-12-12"
+  },
+  "cline/cline": {
+    "tag": "v4.1.28",
+    "link": "https://github.com/cline/cline/releases/tag/v4.1.28",
+    "date": "2026-11-26",
+    "checked": "2026-12-12"
+  },
+  "Comfy-Org/ComfyUI": {
+    "tag": "v0.48.0",
+    "link": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+    "date": "2026-12-10",
+    "checked": "2026-12-12"
+  },
+  "continuedev/continue": {
+    "tag": "v2.0.0-vscode",
+    "link": "https://github.com/continuedev/continue/releases/tag/v2.0.0-vscode",
+    "date": "2026-06-19",
+    "checked": "2026-12-12"
+  },
+  "crewAIInc/crewAI": {
+    "tag": "1.15.52",
+    "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.52",
+    "date": "2026-12-12",
+    "checked": "2026-12-12"
+  },
+  "huggingface/datasets": {
+    "tag": "5.2.0",
+    "link": "https://github.com/huggingface/datasets/releases/tag/5.2.0",
+    "date": "2026-11-10",
+    "checked": "2026-12-12"
+  },
+  "confident-ai/deepeval": {
+    "tag": "python-v4.2.4",
+    "link": "https://github.com/confident-ai/deepeval/releases/tag/python-v4.2.4",
+    "date": "2026-09-23",
+    "checked": "2026-12-12"
+  },
+  "deepspeedai/DeepSpeed": {
+    "tag": "v0.20.3",
+    "link": "https://github.com/deepspeedai/DeepSpeed/releases/tag/v0.20.3",
+    "date": "2026-12-11",
+    "checked": "2026-12-12"
+  },
+  "facebookresearch/detectron2": {
+    "tag": "v0.6",
+    "link": "https://github.com/facebookresearch/detectron2/releases/tag/v0.6",
+    "date": "2021-11-16",
+    "checked": "2026-12-12"
+  },
+  "huggingface/diffusers": {
+    "tag": "v0.43.0",
+    "link": "https://github.com/huggingface/diffusers/releases/tag/v0.43.0",
+    "date": "2026-11-12",
+    "checked": "2026-12-12"
+  },
+  "langgenius/dify": {
+    "tag": "1.21.0",
+    "link": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+    "date": "2026-12-11",
+    "checked": "2026-12-12"
+  },
+  "docling-project/docling": {
+    "tag": "v2.158.0",
+    "link": "https://github.com/docling-project/docling/releases/tag/v2.158.0",
+    "date": "2026-12-11",
+    "checked": "2026-12-12"
+  },
+  "stanfordnlp/dspy": {
+    "tag": "3.5.0",
+    "link": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.0",
+    "date": "2026-11-11",
+    "checked": "2026-12-12"
+  },
+  "duckdb/duckdb": {
+    "tag": "v2.0.1",
+    "link": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1",
+    "date": "2026-11-20",
+    "checked": "2026-12-12"
+  },
+  "treeverse/dvc": {
+    "tag": "3.67.1",
+    "link": "https://github.com/treeverse/dvc/releases/tag/3.67.1",
+    "date": "2026-03-31",
+    "checked": "2026-12-12"
+  },
+  "JaidedAI/EasyOCR": {
+    "tag": "v1.7.2",
+    "link": "https://github.com/JaidedAI/EasyOCR/releases/tag/v1.7.2",
+    "date": "2024-09-24",
+    "checked": "2026-12-12"
+  },
+  "facebookresearch/faiss": {
+    "tag": "v1.16.1",
+    "link": "https://github.com/facebookresearch/faiss/releases/tag/v1.16.1",
+    "date": "2026-12-05",
+    "checked": "2026-12-12"
+  },
+  "SYSTRAN/faster-whisper": {
+    "tag": "v1.2.1",
+    "link": "https://github.com/SYSTRAN/faster-whisper/releases/tag/v1.2.1",
+    "date": "2025-10-31",
+    "checked": "2026-12-12"
+  },
+  "jlowin/fastmcp": {
+    "tag": "v4.2.9",
+    "link": "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.9",
+    "date": "2026-12-12",
+    "checked": "2026-12-12"
+  },
+  "FlagOpen/FlagEmbedding": {
+    "tag": "v1.4.2",
+    "link": "https://github.com/FlagOpen/FlagEmbedding/releases/tag/v1.4.2",
+    "date": "2026-08-24",
+    "checked": "2026-12-12"
+  },
+  "Dao-AILab/flash-attention": {
+    "tag": "v2.8.3.post2",
+    "link": "https://github.com/Dao-AILab/flash-attention/releases/tag/v2.8.3.post2",
+    "date": "2026-10-13",
+    "checked": "2026-12-12"
+  },
+  "modelscope/FunASR": {
+    "tag": "v1.4.29",
+    "link": "https://github.com/modelscope/FunASR/releases/tag/v1.4.29",
+    "date": "2026-11-23",
+    "checked": "2026-12-12"
+  },
+  "gradio-app/gradio": {
+    "tag": "gradio@6.33.0",
+    "link": "https://github.com/gradio-app/gradio/releases/tag/gradio%406.33.0",
+    "date": "2026-12-02",
+    "checked": "2026-12-12"
+  },
+  "Farama-Foundation/Gymnasium": {
+    "tag": "v1.4.0",
+    "link": "https://github.com/Farama-Foundation/Gymnasium/releases/tag/v1.4.0",
+    "date": "2026-10-05",
+    "checked": "2026-12-12"
+  },
+  "deepset-ai/haystack": {
+    "tag": "v3.6.0",
+    "link": "https://github.com/deepset-ai/haystack/releases/tag/v3.6.0",
+    "date": "2026-12-10",
+    "checked": "2026-12-12"
+  },
+  "UKGovernmentBEIS/inspect_ai": {
+    "tag": "0.3.297",
+    "link": "https://github.com/UKGovernmentBEIS/inspect_ai/releases/tag/0.3.297",
+    "date": "2026-12-10",
+    "checked": "2026-12-12"
+  },
+  "invoke-ai/InvokeAI": {
+    "tag": "v7.0.0",
+    "link": "https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0",
+    "date": "2026-12-07",
+    "checked": "2026-12-12"
+  },
+  "jax-ml/jax": {
+    "tag": "jax-v0.12.1",
+    "link": "https://github.com/jax-ml/jax/releases/tag/jax-v0.12.1",
+    "date": "2026-11-18",
+    "checked": "2026-12-12"
+  },
+  "keras-team/keras": {
+    "tag": "v3.16.0",
+    "link": "https://github.com/keras-team/keras/releases/tag/v3.16.0",
+    "date": "2026-12-04",
+    "checked": "2026-12-12"
+  },
+  "HumanSignal/label-studio": {
+    "tag": "1.23.2",
+    "link": "https://github.com/HumanSignal/label-studio/releases/tag/1.23.2",
+    "date": "2026-09-29",
+    "checked": "2026-12-12"
+  },
+  "lancedb/lancedb": {
+    "tag": "v0.42.1",
+    "link": "https://github.com/lancedb/lancedb/releases/tag/v0.42.1",
+    "date": "2026-12-01",
+    "checked": "2026-12-12"
+  },
+  "langchain-ai/langchain": {
+    "tag": "langchain-core==1.9.4",
+    "link": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.4",
+    "date": "2026-12-11",
+    "checked": "2026-12-12"
+  },
+  "langflow-ai/langflow": {
+    "tag": "v1.14.0",
+    "link": "https://github.com/langflow-ai/langflow/releases/tag/v1.14.0",
+    "date": "2026-12-09",
+    "checked": "2026-12-12"
+  },
+  "langfuse/langfuse": {
+    "tag": "v4.98.0",
+    "link": "https://github.com/langfuse/langfuse/releases/tag/v4.98.0",
+    "date": "2026-12-12",
+    "checked": "2026-12-12"
+  },
+  "langchain-ai/langgraph": {
+    "tag": "1.3.3",
+    "link": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+    "date": "2026-12-12",
+    "checked": "2026-12-12"
+  },
+  "huggingface/lerobot": {
+    "tag": "v0.7.1",
+    "link": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+    "date": "2026-12-10",
+    "checked": "2026-12-12"
+  },
+  "Lightning-AI/pytorch-lightning": {
+    "tag": "2.6.6",
+    "link": "https://github.com/Lightning-AI/pytorch-lightning/releases/tag/2.6.6",
+    "date": "2026-09-10",
+    "checked": "2026-12-12"
+  },
+  "HKUDS/LightRAG": {
+    "tag": "v1.5.9rc2",
+    "link": "https://github.com/HKUDS/LightRAG/releases/tag/v1.5.9rc2",
+    "date": "2026-12-09",
+    "checked": "2026-12-12"
+  },
+  "BerriAI/litellm": {
+    "tag": "v1.113.3",
+    "link": "https://github.com/BerriAI/litellm/releases/tag/v1.113.3",
+    "date": "2026-12-12",
+    "checked": "2026-12-12"
+  },
+  "ggml-org/llama.cpp": {
+    "tag": "v1.1.1",
+    "link": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+    "date": "2026-12-04",
+    "checked": "2026-12-12"
+  },
+  "hiyouga/LLaMA-Factory": {
+    "tag": "v0.9.5",
+    "link": "https://github.com/hiyouga/LlamaFactory/releases/tag/v0.9.5",
+    "date": "2026-05-30",
+    "checked": "2026-12-12"
+  },
+  "run-llama/llama_index": {
+    "tag": "v0.14.26",
+    "link": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26",
+    "date": "2026-11-14",
+    "checked": "2026-12-12"
+  },
+  "EleutherAI/lm-evaluation-harness": {
+    "tag": "v0.4.13",
+    "link": "https://github.com/EleutherAI/lm-evaluation-harness/releases/tag/v0.4.13",
+    "date": "2026-09-01",
+    "checked": "2026-12-12"
+  },
+  "mudler/LocalAI": {
+    "tag": "v5.2.0",
+    "link": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0",
+    "date": "2026-12-05",
+    "checked": "2026-12-12"
+  },
+  "modelcontextprotocol/python-sdk": {
+    "tag": "v2.3.0",
+    "link": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0",
+    "date": "2026-10-03",
+    "checked": "2026-12-12"
+  }
+}

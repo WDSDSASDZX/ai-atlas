@@ -9,6 +9,7 @@ verifiedAt: "2026-11-24"
 topics: ["deployment", "industry"]
 tags: ["inference", "serving", "GPU", "open-source"]
 openness: "source"
+related: [src/data/directory/knowledge-transformers.md]
 draft: false
 ---
 
@@ -28,3 +29,7 @@ TensorRT-LLM 在模型权重和调用接口之间安排推理运行器、并行�
 
 - [项目文档](https://nvidia.github.io/TensorRT-LLM/)
 - [GitHub 发布记录](https://github.com/NVIDIA/TensorRT-LLM/releases)
+
+## 动手验证
+
+控制输入输出长度，分别记录首词元延迟和生成吞吐。

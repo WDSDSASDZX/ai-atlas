@@ -9,6 +9,7 @@ verifiedAt: "2026-11-24"
 topics: ["rag", "coding"]
 tags: ["rag", "agent", "vector-search", "open-source"]
 openness: "source"
+related: [src/data/directory/knowledge-retrieval.md]
 draft: false
 ---
 
@@ -28,3 +29,7 @@ LlamaIndex 将源文档转换成节点，再组织嵌入、存储、检索和响
 
 - [项目文档](https://docs.llamaindex.ai/en/stable/)
 - [GitHub 发布记录](https://github.com/run-llama/llama_index/releases)
+
+## 动手验证
+
+记录每条回答对应的原文节点，检查页码能否回溯。

@@ -2,82 +2,94 @@
 import BaseLayout from "./BaseLayout.astro";
 import AppShell from "@components/app/AppShell.astro";
 import KnowledgeSections from "@components/directory/KnowledgeSections.astro";
+import { availabilityLabels, opennessLabels, topicLabels, topicsFor } from "@lib/editorial";
+import Recall from "@components/Recall.astro";
 import ReleaseList from "@components/directory/ReleaseList.astro";
-import { getListings } from "@lib/getListings";
-import { getReleaseUpdates } from "@lib/getReleaseUpdates";
-import { availabilityLabels, categories, entryPath, isEdition, opennessLabels, relatedEntries, topicLabels, topicsFor } from "@lib/editorial";
-import type { AllContent } from "@/types/content";
+import type { ReleaseUpdate } from "@lib/getReleaseUpdates";
 import { withBase } from "@util/paths";
+import { categories, channels, kind, library, latestFor, repoFor, url, type Entry } from "@lib/catalog";
+import type { AllContent } from "../types/content";
+import config from "@util/themeConfig";
 
-interface Props { entry: AllContent }
-const { entry } = Astro.props;
-const { title, description } = entry.data;
-const data = entry.collection === "directory" ? entry.data : undefined;
-const listings = entry.collection === "directory" ? await getListings() : [];
-const related = entry.collection === "directory" ? relatedEntries(entry, listings) : [];
-const releases = getReleaseUpdates(listings);
-const currentRelease = releases.find(release => release.update.id === entry.id);
-const projectReleases = releases.filter(release =>
-  release.project.id === (currentRelease?.project.id ?? entry.id) && release.update.id !== entry.id
-);
-const cover = data?.image ? (typeof data.image === "string" ? withBase(data.image) : data.image.src) : undefined;
-const typeLabel = entry.collection === "directory" ? (isEdition(entry) ? "月度导读" : categories[entry.data.category]) : undefined;
+interface Props {
+  entry: AllContent; related: Entry[]; current?: ReleaseUpdate; versions: ReleaseUpdate[]; slug?: string;
+}
+const {entry, related, current, versions} = Astro.props;
+const item = entry.collection === "directory" ? entry : undefined;
+const data = item?.data;
 const topics = data ? topicsFor(data) : [];
-const timelineUrl = withBase("timeline/");
-const libraryUrl = withBase("library/");
-const backLink = currentRelease ? { path: "updates/", label: "返回版本动态" }
-  : data?.category === "knowledge" ? { path: "learn/", label: "返回学习地图" }
-  : { path: "", label: "返回首页" };
+const category = item ? kind(item) : undefined;
+const latest = item && latestFor(item);
+const repo = item && repoFor(item);
+const cover = data?.image ? (typeof data.image === "string" ? withBase(data.image) : data.image.src) : undefined;
+const back = category ? channels[category] + "/" : "";
+const tagNames = data?.tags.flatMap(t => [t, config.directoryData.tags.find(v=>v.key===t)?.name]).filter(Boolean);
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={entry.data.title} description={entry.data.description}>
   <AppShell>
     <main id="main-content" class="detail-page">
-      <a class="back-link" data-entry-back data-library={libraryUrl} data-timeline={timelineUrl} href={withBase(backLink.path)}>{backLink.label}</a>
-      <header class="detail-header">
-        {typeLabel && <p class="detail-label">{typeLabel}{data?.featured ? " · 推荐" : ""}</p>}
-        <h1>{title}</h1>
-        {description && <p class="detail-description">{description}</p>}
-        {data && <dl class="entry-facts">
-          {data.eventDate && <div><dt>事件日期</dt><dd><time datetime={data.eventDate}>{data.eventDate}</time></dd></div>}
-          {data.version && <div><dt>版本</dt><dd>{data.version}</dd></div>}
-          {data.availability && <div><dt>状态</dt><dd><span class="availability-chip">{availabilityLabels[data.availability]}</span></dd></div>}
-          {data.verifiedAt && <div><dt>最后核对</dt><dd><time datetime={data.verifiedAt}>{data.verifiedAt}</time></dd></div>}
-          {data.openness && <div><dt>开放方式</dt><dd>{opennessLabels[data.openness]}</dd></div>}
-          {data.access && <div><dt>使用入口</dt><dd>{data.access}</dd></div>}
-          {data.pricing && <div><dt>费用</dt><dd>{data.pricing}</dd></div>}
-          {data.source && <div><dt>来源</dt><dd>{data.source}</dd></div>}
-          <div><dt>收录日期</dt><dd><time datetime={data.recordedAt}>{data.recordedAt}</time></dd></div>
-        </dl>}
-        {data?.status && <p class="knowledge-status">{data.status}</p>}
-        {data && (topics.length > 0 || data.tags.length > 0) && <div class="detail-tags">
-          {topics.map(topic => <a href={libraryUrl + "?topic=" + topic + "#browse"}>{topicLabels[topic]}</a>)}
-          {data.tags.map(tag => <a href={libraryUrl + "?tag=" + encodeURIComponent(tag) + "#browse"}>{tag}</a>)}
+      <a data-entry-back data-library={withBase("library/")} data-timeline={withBase("timeline/")} class="back-link" href={withBase(back)}>← 返回{category ? categories[category] : "首页"}</a>
+      <article data-pagefind-body={item ? "" : undefined}>
+        {item && data && category && <div hidden>
+          <span data-pagefind-meta="entry">{item.id}</span>
+          <span data-pagefind-filter="category">{category}</span>
+          <span data-pagefind-filter="featured">{data.featured ? "1" : "0"}</span>
+          {data.tags.map(tag => <span data-pagefind-filter="tag">{tag}</span>)}
+          {topics.map(topic => <span data-pagefind-filter="topic">{topic}</span>)}
+          {data.eventDate && <span data-pagefind-filter="month">{data.eventDate.slice(0,7)}</span>}
+          <span data-pagefind-sort="eventDesc">{data.eventDate?.replaceAll("-","") ?? "0"}</span>
+          <span data-pagefind-sort="eventAsc">{data.eventDate?.replaceAll("-","") ?? "99999999"}</span>
+          <span data-pagefind-sort="date">{data.recordedAt.replaceAll("-","")}</span>
+          <span data-pagefind-sort="priority">{Number(data.featured)}{data.recordedAt.replaceAll("-","")}</span>
+          <span>{tagNames?.join(" ")} {data.projectId} {data.version}</span>
         </div>}
-        <div class="detail-source-links">
-          {data?.link && <a class="primary-button source-button" href={data.link} target="_blank" rel="noopener noreferrer">{currentRelease ? "查看官方发布说明" : "访问原始链接"}</a>}
-          {currentRelease && <a class="secondary-button source-button" href={withBase(entryPath(currentRelease.project))}>查看 {currentRelease.project.data.title} 档案</a>}
-        </div>
-      </header>
-      {data?.takeaway && <aside class="detail-note detail-takeaway"><strong>为什么重要</strong><p>{data.takeaway}</p></aside>}
-      {cover && <img class="detail-cover" src={cover} alt={title} loading="lazy" />}
-      {data?.note && <aside class="detail-note"><strong>我的评价</strong><p>{data.note}</p></aside>}
-      {data && <KnowledgeSections data={data} />}
-      <div class="prose prose-zinc dark:prose-invert max-w-none detail-content"><slot /></div>
-      {projectReleases.length > 0 && <section class="knowledge-section" aria-labelledby="project-versions">
-        <h2 id="project-versions">{currentRelease ? "同一项目的其他动态" : "版本记录"}</h2>
-        <ReleaseList updates={projectReleases} showProject={false} />
+        <header class="detail-header">
+          {category && <p class="eyebrow">{categories[category]}{data?.featured ? " · 推荐" : ""}</p>}
+          <h1 data-pagefind-sort="title">{entry.data.title}</h1>
+          <p class="detail-description" data-pagefind-meta="description">{entry.data.description}</p>
+          {data && <div class="detail-meta">
+            {data.eventDate && <span>{current ? "发布于" : "事件日期"} <time>{data.eventDate}</time></span>}
+            <span>收录于 <time>{data.recordedAt}</time></span>
+            {data.version && <span>{data.version}</span>}
+            {data.availability && <span>{availabilityLabels[data.availability]}</span>}
+            {data.verifiedAt && <span>最后核对 {data.verifiedAt}</span>}
+            {data.openness && <span>{opennessLabels[data.openness]}</span>}
+            {data.access && <span>{data.access}</span>}
+            {data.source && <span>{data.source}</span>}{data.pricing && <span>费用 {data.pricing}</span>}
+          </div>}
+          {data?.status && <p class="knowledge-status">{data.status}</p>}
+          <div class="detail-tags">{topics.map(topic => <a href={library({topic})}>{topicLabels[topic]}</a>)}{data?.tags.map(tag => <a href={library({tag})}>{tag}</a>)}</div>
+          <div class="detail-actions">
+            {data?.link && <a class="primary-button source-button" href={data.link} target="_blank" rel="noopener noreferrer">{current ? "查看官方发布说明" : category==="project" ? "访问项目" : "查看原文"} ↗</a>}
+            {current && <a class="secondary-button source-button" href={url(current.project.id)}>查看 {current.project.data.title} 档案</a>}
+            {data?.tags.includes("rag") && <a class="secondary-button source-button" href={withBase("topics/rag/")}>RAG 学习专题 →</a>}
+          </div>
+        </header>
+        {repo && <aside class="repo-info" data-pagefind-ignore>
+          <strong>GitHub · {repo.date} 快照 {repo.archived && " · 已归档"}</strong>
+          <div class="detail-meta">
+            <span>★ {repo.stars.toLocaleString("en-US")}{repo.change != null && "（自 " + repo.since + " 起 " + (repo.change > 0 ? "+" : "") + repo.change + "）"}</span>
+            <span>Fork {repo.forks.toLocaleString("en-US")}</span><span>{repo.language}</span>
+            <span>GitHub 识别的许可证 {repo.license && repo.license !== "NOASSERTION" ? repo.license : "请查阅仓库"}</span>
+            {latest && <a href={latest.link}>最近正式版 {latest.tag} · {latest.date}（{latest.checked} 查询）↗</a>}
+            <span>最近推送 {repo.pushed}</span>
+          </div>
+        </aside>}
+        {data?.takeaway && <aside class="detail-note"><strong>为什么重要</strong><p>{data.takeaway}</p></aside>}
+        {cover && <img class="detail-cover" src={cover} alt={entry.data.title} loading="lazy" />}
+        {data?.note && <aside class="detail-note"><strong>我的评价</strong><p>{data.note}</p></aside>}
+        {data && <KnowledgeSections data={data}/>}
+        <div class="prose prose-zinc dark:prose-invert max-w-none detail-content"><slot /></div>
+        {item?.id==="lab-recall" && <Recall />}
+      </article>
+      {related.length>0 && <section class="release-section">
+        <div class="release-heading"><h2>关联阅读</h2><span>{related.length} 条</span></div>
+        {related.map(other => <a class="relation" href={url(other.id)}><small>{categories[kind(other)]}</small><strong>{other.data.title}</strong><span>→</span></a>)}
       </section>}
-      {related.length > 0 && <section class="knowledge-section" aria-labelledby="related-heading">
-        <h2 id="related-heading">相关条目</h2>
-        <ul class="related-grid">
-          {related.map(item => <li>
-            <p>{categories[item.data.category]}{item.data.eventDate ? " · " + item.data.eventDate : ""}</p>
-            <a href={withBase(entryPath(item))}>{item.data.title}</a>
-            <p>{item.data.description}</p>
-          </li>)}
-        </ul>
+      {versions.length > 0 && <section class="release-section">
+        <header class="release-heading"><h2>{current ? "同一项目的其他动态" : "版本记录"}</h2></header>
+        <ReleaseList updates={versions} showProject={false} />
       </section>}
-      {data && <div class="detail-end"><a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">打开内容后台</a></div>}
     </main>
   </AppShell>
 </BaseLayout>
@@ -95,6 +107,3 @@ const backLink = currentRelease ? { path: "updates/", label: "返回版本动态
     } catch {}
   }
 </script>
-<style>
-  .detail-source-links { display: flex; flex-wrap: wrap; column-gap: 10px; }
-</style>

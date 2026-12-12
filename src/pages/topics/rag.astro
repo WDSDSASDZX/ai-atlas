@@ -1,0 +1,31 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import AppShell from "@components/app/AppShell.astro";
+import { getListings } from "@lib/getListings";
+import { categories, kind, url } from "@lib/catalog";
+import { withBase } from "@util/paths";
+const stages:[string,string,string[]][]=[
+  ["理解检索增强生成","先分清检索失败和生成失败，再读原论文中的概率模型。",["knowledge-retrieval","paper-rag"]],
+  ["把文档变成可检索的段落","用同一份双栏 PDF 检查标题层级、阅读顺序和页码。",["docling","mineru","ragflow"]],
+  ["建立索引与召回候选","先用精确搜索得到基线，再加入向量索引和元数据过滤。",["paper-dpr","faiss","qdrant","milvus"]],
+  ["重新排列证据","改变候选数量，观察精度、召回率与延迟。",["paper-rerank","sentence-transformers","lab-recall"]],
+  ["生成回答并验证出处","保留回答依赖的段落，测试证据不足时能否拒答。",["dify","lab-rag","ragas"]]
+];
+const entries=new Map((await getListings()).map(item=>[item.id,item]));
+---
+<BaseLayout title="RAG 学习专题"><AppShell>
+  <main id="main-content" class="detail-page">
+    <a class="back-link" href={withBase("learn/")}>← 学习地图</a>
+    <header class="detail-header"><p class="eyebrow">专题学习 · RAG</p><h1>从文档到有据可查的回答</h1><p class="detail-description">沿着一条问答请求，读懂三篇论文，完成两个实验。</p></header>
+    {stages.map(([title,description,ids],index)=><section class="release-section">
+      <div class="release-heading"><h2>0{index+1}　{title}</h2></div>
+      <p class="caption">{description}</p>
+      {ids.map(id=>{
+        const item=entries.get(id);
+        if (!item) throw new Error("RAG 专题缺少公开条目 "+id);
+        return <a class="relation" href={url(id)}><small>{categories[kind(item)]}</small><strong>{item.data.title}</strong><span>→</span></a>;
+      })}
+    </section>)}
+    <a class="primary-button" href="https://github.com/datawhalechina/all-in-rag">延伸课程 · Datawhale All-in-RAG ↗</a>
+  </main>
+</AppShell></BaseLayout>

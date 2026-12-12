@@ -1,0 +1,56 @@
+---
+import models from "../data/generated/models.json";
+const providers=[...new Set(models.items.map(m=>m.provider))];
+---
+<section class="release-section">
+  <div class="release-heading"><h2>模型规格对比</h2><a href="https://models.dev/api.json">models.dev · {models.date} 快照 ↗</a></div>
+  <p class="caption">每个服务商最多选取 5 个近期发布的文本输出模型。输入和输出为每百万词元的基础美元单价，未计缓存、阶梯价或其他费用。实际费用请核对服务商报价。</p>
+  <div class="filter-options model-controls">
+    <label>查找<input type="search" id="model-q" placeholder="名称或 API ID" /></label>
+    <label>服务商<select id="provider"><option value="">全部</option>{providers.map(p=><option>{p}</option>)}</select></label>
+    <label>排序<select id="metric"><option value="">按服务商</option><option value="context">上下文从大到小</option><option value="input">输入价格从低到高</option><option value="output">输出价格从低到高</option></select></label>
+    <label><input type="checkbox" id="images"/>支持图像输入</label>
+    <label><input type="checkbox" id="compare"/>只看已选</label>
+    <output id="model-count"></output>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>对比</th><th>模型 / API ID</th><th>服务商</th><th>上下文</th><th>最大输出</th><th>输入 $</th><th>输出 $</th><th>输入模态</th></tr></thead>
+      <tbody id="models">{models.items.map((m,i)=><tr data-i={i} data-name={[m.provider,m.name,m.id].join(" ").toLowerCase()} data-provider={m.provider} data-context={m.limit.context} data-input={m.cost.input} data-output={m.cost.output} data-image={String(m.modalities.input.includes("image"))}>
+        <td><input type="checkbox" aria-label={"对比 "+m.provider+" "+m.id}/></td>
+        <td><strong>{m.name}</strong><small>{m.id}</small></td><td>{m.provider}</td>
+        <td>{m.limit.context.toLocaleString("en")}</td><td>{m.limit.output?.toLocaleString("en") ?? "—"}</td>
+        <td>{m.cost.input}</td><td>{m.cost.output}</td><td>{m.modalities.input.join(" · ")}</td>
+      </tr>)}</tbody>
+    </table>
+    <p hidden id="no-models">当前筛选无结果。取消“只看已选”后可勾选模型。</p>
+  </div>
+</section>
+<script>
+  const body=document.querySelector<HTMLTableSectionElement>("#models")!;
+  const query=document.querySelector<HTMLInputElement>("#model-q")!;
+  query.value=new URLSearchParams(location.search).get("q") || "";
+  query.oninput=update;
+  const rows=[...body.rows];
+  const selected=(id:string)=>document.querySelector<HTMLInputElement>("#"+id)!.checked;
+  function update(){
+    const locationUrl=new URL(location.href);
+    if (query.value) locationUrl.searchParams.set("q",query.value);
+    else locationUrl.searchParams.delete("q");
+    history.replaceState(null,"",locationUrl);
+    const provider=document.querySelector<HTMLSelectElement>("#provider")!.value;
+    const metric=document.querySelector<HTMLSelectElement>("#metric")!.value || "i";
+    rows.sort((a,b)=>(Number(a.dataset[metric])-Number(b.dataset[metric]))*(metric==="context"?-1:1));
+    for (const row of rows) {
+      row.hidden=!!(!row.dataset.name?.includes(query.value.trim().toLowerCase()) || (provider && row.dataset.provider!==provider) || (selected("images") && row.dataset.image!=="true") ||
+        (selected("compare") && !row.querySelector("input")!.checked));
+      body.append(row);
+    }
+    const total=rows.filter(r=>!r.hidden).length;
+    document.querySelector("#model-count")!.textContent=total+" 个模型";
+    document.querySelector<HTMLElement>("#no-models")!.hidden=total!==0;
+  }
+  document.querySelector(".model-controls")!.addEventListener("change",update);
+  body.addEventListener("change",update);
+  update();
+</script>

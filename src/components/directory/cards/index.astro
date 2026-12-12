@@ -1,30 +1,23 @@
 ---
 import { Icon } from "astro-icon/components";
 import UiTag from "@components/ui/tags/Tag.astro";
-import { withBase } from "@util/paths";
-import { availabilityLabels, categories, entryPath, isEdition, opennessLabels, type DirectoryEntry } from "@lib/editorial";
-import { entrySearch } from "@lib/entrySearch";
-interface Props { item: DirectoryEntry }
-const { item } = Astro.props;
-const data = item.data;
-const icons = {
-  knowledge: "tabler:book",
-  model: "tabler:brain", tool: "tabler:tool", project: "tabler:brand-github",
-  news: "tabler:news", thought: "tabler:bulb", note: "tabler:notes",
+import { categories, kind, repoFor, url, type Entry } from "@lib/catalog";
+interface Props {item:Entry}
+const {item} = Astro.props;
+const {data} = item;
+const symbols:Record<string,string> = {
+  ragflow:"files",dify:"route", "llama-cpp":"cpu",vllm:"bolt",qdrant:"database",langgraph:"affiliate",
+  project:"brand-github",tool:"tool",model:"brain",news:"news",paper:"file-text",lab:"flask",knowledge:"book"
 };
-const flags = [data.availability && availabilityLabels[data.availability], data.openness && opennessLabels[data.openness]].filter(Boolean);
-const date = data.eventDate ?? data.recordedAt;
+const repo = repoFor(item);
 ---
-<article class="listing atlas-card" {...entrySearch(item)}>
+<article class="atlas-card">
   <div class="card-top">
-    <span class:list={["card-icon", data.category]}><Icon name={icons[data.category]} /></span>
-    <span class="card-category">{isEdition(item) ? "月度导读" : categories[data.category]}</span>
-    {data.featured && <span class="card-featured"><Icon name="tabler:star-filled" />推荐</span>}
+    <span class={"card-icon icon-"+item.id}><Icon name={"tabler:"+(symbols[item.id] || symbols[kind(item)] || "stack-2")}/></span>
+    <h3 class="card-title"><a href={url(item.id)}>{data.title}</a></h3>
+    {repo ? <span class="stars" title={"GitHub · "+repo.date}>{repo.archived && "已归档"}<Icon name="tabler:star"/>{Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(repo.stars)}</span> : <span class="stars">{categories[kind(item)]}</span>}
   </div>
-  <h3 class="card-title"><a data-entry-link href={withBase(entryPath(item))}>{data.title}</a></h3>
   <p class="card-description">{data.description}</p>
-  {(flags.length > 0 || data.access || data.status) && <p class="card-knowledge">{[...flags, data.access, data.status].filter(Boolean).join(" · ")}</p>}
-  {data.note && <p class="card-note"><span>我的评价</span>{data.note}</p>}
-  <div class="card-tags">{data.tags.map(tag => <UiTag tag={tag} />)}</div>
-  <div class="card-bottom"><span>{data.eventDate ? "事件 " : "收录 "}<time datetime={date}>{date}</time></span>{data.source && <span>{data.source}</span>}</div>
+  {data.note && <p class="card-note">{data.note}</p>}
+  <div class="card-tags">{data.tags.slice(0,4).map(tag => <UiTag tag={tag} />)}<Icon name="tabler:arrow-up-right"/></div>
 </article>

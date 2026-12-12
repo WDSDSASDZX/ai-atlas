@@ -13,7 +13,7 @@ export const directorySchema = (imageSchema: z.ZodTypeAny) =>
   z.object({
     title: z.string().min(1),
     description: z.string().min(1),
-    category: z.enum(["knowledge", "model", "tool", "project", "news", "thought", "note"]),
+    category: z.enum(["knowledge", "model", "tool", "project", "news", "thought", "note", "release", "paper", "lab"]),
     tags: z.array(z.string()).default([]),
     icon: z.string().optional(),
     image: z.preprocess(value => value === "" || value === null ? undefined : value, imageSchema.optional()),
@@ -55,7 +55,12 @@ export const directorySchema = (imageSchema: z.ZodTypeAny) =>
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }).superRefine((entry, context) => {
-    if (entry.draft || (!entry.projectId && !entry.version)) return;
+    if (entry.draft) return;
+    if (["lab", "paper"].includes(entry.category) && !entry.related.length)
+      context.addIssue({ code: "custom", path: ["related"], message: "论文和实验须关联至少一条笔记或项目" });
+    if (entry.category === "paper" && !entry.link)
+      context.addIssue({ code: "custom", path: ["link"], message: "论文须填写原文地址" });
+    if (entry.category !== "release" && !entry.projectId && !entry.version) return;
     for (const field of ["projectId", "version", "eventDate", "link"] as const) {
       if (!entry[field]) context.addIssue({ code: "custom", path: [field], message: "版本动态须填写关联项目、版本、事件日期和原文链接" });
     }
